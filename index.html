@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shanmuk Murugula — Digital Marketing Executive & Content Creator</title>
+  <title>Shanmuk Murugula — Digital Marketing Executive &amp; Growth Strategist</title>
 
-  <!-- Google Fonts: Inter, Syne (Bold Display), Playfair Display (Editorial Serif), JetBrains Mono -->
+  <!-- Professional Executive Typography: Inter, Manrope, Lora, JetBrains Mono & Condensed Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@600;700;800&family=Oswald:wght@700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -17,14 +17,14 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Syne', 'Inter', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Manrope', 'Inter', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
             crimson: {
-              950: '#1e0408',
+              950: '#1c0408',
               900: '#3b0710',
               800: '#5a0c18',
               700: '#6b0f1d',
@@ -32,16 +32,16 @@
               500: '#b51a32',
             },
             obsidian: {
-              950: '#070405',
-              900: '#0e090a',
-              800: '#181113',
-              700: '#261b1e',
+              950: '#000000',
+              900: '#09090b',
+              800: '#121215',
+              700: '#1c1c21',
             },
             ivory: {
               50: '#faf6f0',
               100: '#f5efe6',
-              200: '#ebe1d3',
-              300: '#dccbb4',
+              200: '#e6dfd5',
+              300: '#d4cabd',
             },
             gold: {
               200: '#fae8b4',
@@ -58,7 +58,9 @@
 
   <!-- Early Global Helpers (Registered Before Body Parses Any Inline Handlers) -->
   <script>
-    window.BRAND_LOGO_PRIMARY = 'assets/2.webp';
+    window.BRAND_LOGO_PRIMARY = 'file_00000000383c81f59cea6d7333c17d9f.png';
+    window.EXECUTIVE_PORTRAIT_PRIMARY = 'my_image-1.webp';
+    window.EXECUTIVE_CUTOUT_PRIMARY = 'Confident Photographer Character Cutout_2.png';
 
     window.getBrandLogoFallbackSvg = function() {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
@@ -66,7 +68,7 @@
           <radialGradient id="obsBg" cx="35%" cy="30%" r="72%">
             <stop offset="0%" stop-color="#2c1d0c"/>
             <stop offset="55%" stop-color="#110b08"/>
-            <stop offset="100%" stop-color="#060404"/>
+            <stop offset="100%" stop-color="#000000"/>
           </radialGradient>
           <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#fff0b8"/>
@@ -76,9 +78,8 @@
         </defs>
         <circle cx="120" cy="120" r="118" fill="url(#obsBg)" stroke="url(#goldRim)" stroke-width="4"/>
         <circle cx="120" cy="120" r="106" fill="none" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 5"/>
-        <!-- Stylized Golden Rim-Lit Side Profile Silhouette -->
         <path d="M92 52 C118 42, 152 54, 160 84 C166 105, 162 118, 172 131 C176 136, 171 142, 164 144 C166 151, 163 157, 157 160 C158 168, 152 175, 141 176 L128 176 L128 198 L72 198 C74 176, 84 166, 88 152 C74 140, 68 118, 72 94 C75 74, 80 58, 92 52 Z"
-              fill="#140d09" stroke="url(#goldRim)" stroke-width="3.2" stroke-linejoin="round"/>
+              fill="#09090b" stroke="url(#goldRim)" stroke-width="3.2" stroke-linejoin="round"/>
         <text x="120" y="218" text-anchor="middle" fill="#f3d27a" font-family="monospace" font-size="11" font-weight="700" letter-spacing="3">SHANMUK</text>
       </svg>`;
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
@@ -103,23 +104,87 @@
       }
     };
 
-    window.handleImgError = function(imgEl, labelText = 'Shanmuk Murugula') {
-      if (!imgEl || imgEl.dataset.fallbackApplied) return;
-      imgEl.dataset.fallbackApplied = 'true';
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
-        <defs>
-          <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#6b0f1d"/>
-            <stop offset="100%" stop-color="#090506"/>
-          </linearGradient>
-        </defs>
-        <rect width="800" height="600" fill="url(#g)"/>
-        <circle cx="400" cy="265" r="72" fill="none" stroke="#d4af37" stroke-width="2" stroke-opacity="0.7"/>
-        <text x="400" y="277" text-anchor="middle" fill="#f3d98b" font-family="sans-serif" font-size="30" font-weight="bold">SM</text>
-        <text x="400" y="385" text-anchor="middle" fill="#faf6f0" font-family="sans-serif" font-size="16" letter-spacing="4">${String(labelText).toUpperCase()}</text>
-      </svg>`;
-      imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    window.handleExecutivePortraitError = function(imgEl) {
+      if (!imgEl || imgEl.dataset.portraitFallbackApplied) return;
+      imgEl.dataset.portraitFallbackApplied = 'true';
+      imgEl.src = 'my_image-1.png';
     };
+
+    window.handleExecutiveCutoutError = function(imgEl) {
+      if (!imgEl) return;
+      if (!imgEl.dataset.cutoutStep1) {
+        imgEl.dataset.cutoutStep1 = 'true';
+        imgEl.src = 'my_image-1.png';
+      } else if (!imgEl.dataset.cutoutStep2) {
+        imgEl.dataset.cutoutStep2 = 'true';
+        imgEl.src = 'my_image-1 (1).png';
+      } else if (!imgEl.dataset.cutoutStep3) {
+        imgEl.dataset.cutoutStep3 = 'true';
+        imgEl.src = 'my_image-1.webp';
+      }
+    };
+
+    window.handleOriginalPhotoUpload = function(event) {
+      const file = event && event.target && event.target.files && event.target.files[0];
+      if (!file) return;
+      const objUrl = URL.createObjectURL(file);
+      document.querySelectorAll('img.hero-foreground-cutout, img.floating-shortcut-cutout, img.contact-cutout-img').forEach(img => {
+        delete img.dataset.cutoutStep1;
+        delete img.dataset.cutoutStep2;
+        delete img.dataset.cutoutStep3;
+        img.src = objUrl;
+      });
+      if (typeof showToast === 'function') {
+        showToast('Original photograph updated on homepage!');
+      }
+    };
+
+    window.playCameraShutterSound = function() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(920, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(160, ctx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.085);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.09);
+      } catch (e) {}
+    };
+
+    window.triggerFloatingContactJump = function() {
+      const widget = document.getElementById('floating-contact-shortcut');
+      const flash = document.getElementById('shortcut-flash-overlay');
+      if (widget) {
+        widget.classList.remove('shortcut-camera-snap');
+        void widget.offsetWidth;
+        widget.classList.add('shortcut-camera-snap');
+      }
+      if (flash) {
+        flash.classList.remove('hidden', 'shortcut-flash-fire');
+        void flash.offsetWidth;
+        flash.classList.add('shortcut-flash-fire');
+        setTimeout(() => {
+          flash.classList.add('hidden');
+          flash.classList.remove('shortcut-flash-fire');
+        }, 550);
+      }
+      window.playCameraShutterSound();
+      if (typeof showToast === 'function') {
+        showToast('Opening Shanmuk’s Contact Studio...');
+      }
+      setTimeout(() => {
+        if (typeof switchView === 'function') switchView('contact');
+        if (typeof scrollToSection === 'function') scrollToSection('contact-connect-anchor');
+      }, 280);
+    };
+    window.triggerGhibliContactJump = window.triggerFloatingContactJump;
 
     window.footerIrisLockedOpen = false;
     window.setFooterIris = function(openState) {
@@ -134,6 +199,32 @@
     window.toggleFooterIris = function() {
       window.footerIrisLockedOpen = !window.footerIrisLockedOpen;
       window.setFooterIris(window.footerIrisLockedOpen);
+    };
+
+    window.copyToClipboard = function(text, label, btnEl) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'absolute';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      } catch (e) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+      }
+      if (btnEl) {
+        const orig = btnEl.textContent;
+        btnEl.textContent = 'Copied!';
+        setTimeout(() => { btnEl.textContent = orig; }, 1600);
+      }
+      if (typeof showToast === 'function') {
+        showToast(`${label} copied: ${text}`);
+      }
     };
 
     window.closeLightbox = function() {
@@ -154,60 +245,145 @@
   <style>
     /* Custom Typography & Scrollbars */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #0e090a; }
+    ::-webkit-scrollbar-track { background: #000000; }
     ::-webkit-scrollbar-thumb { background: #6b0f1d; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
 
-    /* Hero Radial Crimson Backdrop */
-    .hero-crimson-bg {
-      background: radial-gradient(circle at 50% 42%, #8c1426 0%, #520914 48%, #160407 88%, #090304 100%);
+    /* Hide Horizontal Scrollbar on Filmstrip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Premium Dark Black Cinematic Hero Theme with Subtle Studio Rim Backlight */
+    .hero-dark-cinematic-bg {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(120, 12, 26, 0.42) 0%, rgba(45, 5, 11, 0.35) 32%, rgba(10, 10, 12, 0.92) 64%, #000000 90%),
+        #000000;
     }
 
-    /* 3D Embossed Metallic Gold Wordmark */
+    /* Unmodified Original Subject Cutout (No Filters or Face/Artistic Alteration) */
+    .hero-foreground-cutout {
+      filter: none;
+      -webkit-filter: none;
+    }
+
+    /* Subtle Hero Entrance Animations on Page Load */
+    @keyframes heroWordmarkReveal {
+      0% { opacity: 0; transform: translateY(22px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes heroCharacterEntrance {
+      0% { opacity: 0; transform: translateY(34px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes heroStripRise {
+      0% { opacity: 0; transform: translateY(24px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .hero-wordmark-enter {
+      animation: heroWordmarkReveal 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+    }
+    .hero-character-enter {
+      animation: heroCharacterEntrance 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
+    }
+    .hero-strip-enter {
+      animation: heroStripRise 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
+    }
+
+    /* Tall Condensed Background Wordmark Behind Cutout Portrait */
+    .hero-condensed-wordmark {
+      font-family: 'Anton', 'Oswald', 'Manrope', sans-serif;
+      color: rgba(238, 212, 204, 0.36);
+      letter-spacing: -0.02em;
+      transform-origin: center center;
+    }
+
+    /* Metallic Gold & Editorial Wordmark */
     .metallic-gold-wordmark {
-      background: linear-gradient(180deg, #fff5cc 0%, #f3d27a 28%, #d4af37 55%, #8a6208 82%, #e6c15a 100%);
+      background: linear-gradient(180deg, #fff5cc 0%, #f3d27a 32%, #d4af37 68%, #7c5616 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.72));
+      filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.9));
     }
 
-    /* Blueprint Editorial Cream Grid */
-    .blueprint-cream-bg {
-      background-color: #f5efe6;
-      background-image:
-        linear-gradient(to right, rgba(107, 15, 29, 0.065) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(107, 15, 29, 0.065) 1px, transparent 1px);
-      background-size: 56px 56px;
+    /* Executive Marquee Ticker */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .animate-marquee-track:hover {
+      animation-play-state: paused;
     }
 
-    /* Dark Blueprint Diamond / Grid */
-    .obsidian-grid-bg {
-      background-color: #090506;
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(107, 15, 29, 0.35), transparent 65%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 48px 48px, 48px 48px;
+    /* Cinema LUT Color Grades */
+    body.lut-golden { filter: sepia(0.14) saturate(1.16) contrast(1.04); }
+    body.lut-noir { filter: grayscale(0.9) contrast(1.22); }
+
+    /* Cinema Curtain Preloader */
+    #cinema-preloader {
+      transition: opacity 0.8s cubic-bezier(0.76, 0, 0.24, 1), visibility 0.8s ease;
     }
-
-    /* Cinema LUT Color Grading Modes */
-    body.lut-golden { filter: sepia(0.14) saturate(1.18) contrast(1.04); }
-    body.lut-noir { filter: grayscale(0.85) contrast(1.16); }
-
-    /* Custom Cursor Follower */
-    #custom-cursor {
+    #cinema-preloader.preloader-done {
+      opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      position: fixed;
-      top: 0; left: 0;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      transition: width 0.22s ease, height 0.22s ease, background-color 0.22s ease, opacity 0.2s ease;
+    }
+    .curtain-panel-top, .curtain-panel-bottom {
+      transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    #cinema-preloader.preloader-open .curtain-panel-top {
+      transform: translateY(-100%);
+    }
+    #cinema-preloader.preloader-open .curtain-panel-bottom {
+      transform: translateY(100%);
     }
 
-    /* Scroll Reveal Animation */
+    /* Button Shimmer Sweep */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: rotate(22deg);
+      transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    .btn-shimmer:hover::after {
+      left: 140%;
+    }
+
+    /* 3D Perspective Tilt Card & Specular Glare */
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .tilt-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 245, 204, 0.18), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 25;
+    }
+
+    /* Scroll Reveal Entrance */
     .reveal-up {
       opacity: 0;
-      transform: translateY(28px);
+      transform: translateY(24px);
       transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal-up.is-visible {
@@ -215,122 +391,195 @@
       transform: translateY(0);
     }
 
-    /* Floating Animations */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-9px) rotate(1deg); }
-    }
-    .animate-float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
-    .animate-float-delayed { animation: floatSlow 6.5s ease-in-out 1.8s infinite; }
-
-    /* Slide-In Entrance for Work Section Cards */
-    @keyframes slideInUp {
-      0% { opacity: 0; transform: translateY(24px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-    .slide-in-up {
-      animation: slideInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    /* Hero Hover Viewfinder Pop-Up Cards */
+    .hero-viewfinder-popup {
       opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .slide-in-up.visible { opacity: 1; transform: translateY(0); }
+    #hero-popup-left {
+      transform: translate3d(-18px, 16px, 0) rotate(-9deg) scale(0.92);
+    }
+    #hero-popup-left.is-active {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotate(-7deg) scale(1);
+    }
+    #hero-popup-right {
+      transform: translate3d(18px, 16px, 0) rotate(9deg) scale(0.92);
+    }
+    #hero-popup-right.is-active {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotate(7deg) scale(1);
+    }
 
-    /* Interactive 8-Blade Camera Aperture Shutter in Footer */
+    /* Floating Contact Character Shortcut Animations */
+    @keyframes shortcutFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes shortcutCameraSnap {
+      0% { transform: scale(1) translateY(0); }
+      35% { transform: scale(1.12) translateY(-12px); }
+      65% { transform: scale(1.05) translateY(-6px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+    @keyframes shortcutFlashBurst {
+      0% { opacity: 0; transform: scale(0.4); }
+      25% { opacity: 1; transform: scale(1.35); }
+      100% { opacity: 0; transform: scale(2.1); }
+    }
+    .shortcut-floating-bob {
+      animation: shortcutFloat 4.2s ease-in-out infinite;
+    }
+    .shortcut-camera-snap {
+      animation: shortcutCameraSnap 0.52s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .shortcut-flash-fire {
+      animation: shortcutFlashBurst 0.5s ease-out forwards;
+    }
+
+    /* Footer 8-Blade Camera Iris Shutter */
     .iris-blade {
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
       transform-origin: center;
     }
-    .iris-open .iris-blade {
-      transform: scale(0.12) rotate(68deg);
+    #footer-iris-btn.iris-open .iris-blade {
+      transform: scale(1.75) rotate(55deg);
       opacity: 0;
     }
-
-    /* Postcard Tilt */
-    .tilted-postcard {
-      transform: rotate(-2.2deg);
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .tilted-postcard:hover {
-      transform: rotate(0deg) translateY(-4px);
-    }
-
-    /* Hide Horizontal Scrollbars on Strips */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-obsidian-950 text-ivory-50 font-sans antialiased selection:bg-crimson-700 selection:text-gold-200 overflow-x-hidden">
+<body class="bg-black text-ivory-50 font-sans antialiased selection:bg-gold-400 selection:text-black overflow-x-hidden">
 
-  <!-- Custom Magnetic Cursor Badge -->
-  <div id="custom-cursor" class="hidden md:flex items-center justify-center w-4 h-4 rounded-full bg-white/90 mix-blend-difference text-obsidian-950 text-[10px] font-bold tracking-wider uppercase shadow-lg">
-    <span id="custom-cursor-label" class="hidden">View</span>
+  <!-- Hidden File Inputs for Relinking Local Videos, Custom Logo & Original Photo -->
+  <input id="local-videos-input" type="file" accept="video/*" multiple class="hidden" onchange="handleLocalVideoFiles(event)" />
+  <input id="brand-logo-file-input" type="file" accept="image/*" class="hidden" onchange="handleBrandLogoUpload(event)" />
+  <input id="original-photo-file-input" type="file" accept="image/*" class="hidden" onchange="handleOriginalPhotoUpload(event)" />
+
+  <!-- Cinema Curtain Preloader -->
+  <div id="cinema-preloader" class="fixed inset-0 z-[70] flex items-center justify-center overflow-hidden">
+    <div class="curtain-panel-top absolute top-0 left-0 right-0 h-1/2 bg-black border-b border-gold-400/30"></div>
+    <div class="curtain-panel-bottom absolute bottom-0 left-0 right-0 h-1/2 bg-black border-t border-gold-400/30"></div>
+    <div id="preloader-center-badge" class="relative z-10 flex flex-col items-center text-center transition-all duration-500">
+      <div class="w-20 h-20 rounded-full p-1 bg-gradient-to-tr from-gold-600 via-gold-300 to-gold-500 shadow-[0_0_45px_rgba(212,175,55,0.4)]">
+        <img src="file_00000000383c81f59cea6d7333c17d9f.png" onerror="handleBrandLogoError(this)" alt="Shanmuk Executive Crest" class="brand-logo-img w-full h-full rounded-full object-cover" />
+      </div>
+      <p class="mt-4 font-mono text-[11px] tracking-[0.35em] text-gold-300 uppercase">SHANMUK MURUGULA</p>
+      <p class="mt-1 font-mono text-[9px] tracking-[0.25em] text-ivory-200/60 uppercase">DIGITAL MARKETING EXECUTIVE</p>
+      <div class="mt-3 w-36 h-0.5 bg-white/10 rounded-full overflow-hidden">
+        <div id="preloader-progress-fill" class="h-full w-0 bg-gradient-to-r from-crimson-600 via-gold-400 to-gold-200 transition-all duration-700 ease-out"></div>
+      </div>
+    </div>
   </div>
 
   <!-- Top Scroll Progress Line -->
-  <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent pointer-events-none">
-    <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-crimson-600 via-gold-400 to-ivory-50 transition-all duration-100"></div>
+  <div id="scroll-progress-bar" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-crimson-500 via-gold-400 to-gold-200 z-50 transition-all duration-150" style="width: 0%;"></div>
+
+  <!-- Custom Magnetic Cursor Follower (Desktop) -->
+  <div id="custom-cursor" class="hidden lg:flex fixed pointer-events-none z-50 w-4 h-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-300 mix-blend-difference items-center justify-center transition-all duration-150 ease-out">
+    <span id="custom-cursor-label" class="hidden text-[10px] font-bold tracking-wider uppercase text-black">View</span>
   </div>
 
-  <!-- Hidden File Input for Brand Logo Replacement -->
-  <input type="file" id="brand-logo-file-input" accept="image/*" class="hidden" onchange="handleBrandLogoUpload(event)" />
+  <!-- ===================================================================== -->
+  <!-- FLOATING CONTACT SHORTCUT (FIXED BOTTOM-RIGHT ON EVERY PAGE)          -->
+  <!-- ===================================================================== -->
+  <button
+    id="floating-contact-shortcut"
+    onclick="triggerFloatingContactJump()"
+    title="Click to flash camera & open Shanmuk’s Contact section"
+    aria-label="Contact Shanmuk Murugula"
+    class="shortcut-floating-bob fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 group flex flex-col items-center cursor-pointer focus:outline-none select-none"
+  >
+    <!-- Camera Lens Flash Burst Overlay -->
+    <div id="shortcut-flash-overlay" class="hidden pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full bg-white/95 blur-md z-30"></div>
+
+    <!-- Unmodified Uploaded Cutout -->
+    <div class="relative w-16 h-24 sm:w-20 sm:h-32 md:w-24 md:h-36 flex items-end justify-center drop-shadow-[0_14px_28px_rgba(0,0,0,0.95)] group-hover:scale-105 transition-transform duration-300">
+      <img
+        src="Confident Photographer Character Cutout_2.png"
+        onerror="handleExecutiveCutoutError(this)"
+        alt="Shanmuk Murugula Contact Shortcut"
+        class="floating-shortcut-cutout w-full h-full object-contain object-bottom"
+      />
+      <!-- Subtle DSLR Camera Lens Glint -->
+      <span class="absolute top-[55%] left-[36%] w-2 h-2 rounded-full bg-gold-300 shadow-[0_0_12px_#fff5cc] animate-ping"></span>
+    </div>
+
+    <!-- Compact Contact Pill Tag -->
+    <span class="mt-0.5 px-2.5 py-0.5 rounded-full bg-neutral-950/95 border border-gold-400/50 text-[9px] sm:text-[10px] font-mono font-bold text-gold-300 shadow-xl group-hover:bg-crimson-700 group-hover:text-white transition-colors">
+      Contact Me
+    </span>
+  </button>
 
   <!-- ===================================================================== -->
-  <!-- FLOATING PILL NAVIGATION BAR (Matches Cliccpixel Floating Pill UI)    -->
+  <!-- FLOATING CENTERPIECE PILL NAVBAR                                      -->
   <!-- ===================================================================== -->
-  <header class="fixed top-4 left-0 right-0 z-40 px-3 sm:px-6">
-    <nav aria-label="Primary Navigation" class="max-w-5xl mx-auto rounded-full bg-obsidian-950/85 backdrop-blur-xl border border-gold-400/25 shadow-[0_18px_45px_rgba(0,0,0,0.65)] px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
-
-      <!-- Left Links -->
-      <div class="flex items-center gap-1 sm:gap-5">
-        <button onclick="switchView('home'); scrollToSection('hero-section')" class="nav-link text-xs sm:text-sm font-medium text-gold-300 hover:text-white px-2.5 py-1.5 rounded-full transition-colors cursor-pointer">
+  <header class="fixed top-4 left-0 right-0 z-40 px-4">
+    <nav class="max-w-5xl mx-auto rounded-full bg-[#2a060b]/85 backdrop-blur-xl border border-white/15 shadow-[0_18px_45px_rgba(0,0,0,0.85)] px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
+      <!-- Left Navigation Links -->
+      <div class="flex items-center gap-2 sm:gap-6 text-xs sm:text-sm font-medium">
+        <button onclick="switchView('home'); scrollToSection('hero-section')" class="text-gold-300 hover:text-white transition-colors px-2 py-1 cursor-pointer">
           Home
         </button>
-        <button onclick="switchView('home'); scrollToSection('about-section')" class="nav-link text-xs sm:text-sm font-medium text-ivory-100/85 hover:text-gold-300 px-2.5 py-1.5 rounded-full transition-colors cursor-pointer">
+        <button onclick="switchView('home'); scrollToSection('about-section')" class="text-ivory-50/90 hover:text-gold-300 transition-colors px-2 py-1 cursor-pointer">
           About Us
         </button>
 
         <!-- Packages Dropdown -->
-        <div class="relative group" id="packages-dropdown-wrapper">
-          <button onclick="togglePackagesDropdown(event)" class="nav-link flex items-center gap-1 text-xs sm:text-sm font-medium text-ivory-100/85 hover:text-gold-300 px-2.5 py-1.5 rounded-full transition-colors cursor-pointer">
+        <div class="relative">
+          <button id="packages-dropdown-btn" onclick="togglePackagesDropdown(event)" class="flex items-center gap-1 text-ivory-200/80 hover:text-gold-300 transition-colors px-2 py-1 cursor-pointer">
             <span>Packages</span>
-            <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            <svg class="w-3.5 h-3.5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
-          <div id="packages-dropdown-menu" class="hidden group-hover:block absolute left-0 mt-2 w-56 rounded-2xl bg-ivory-50 text-obsidian-950 shadow-2xl border border-gold-400/40 overflow-hidden py-1.5 z-50">
-            <button onclick="openPackageAnchor('packages-top')" class="w-full text-left px-4 py-2 text-xs sm:text-sm font-semibold hover:bg-crimson-700 hover:text-white transition-colors cursor-pointer">View All Packages</button>
-            <button onclick="openPackageAnchor('pkg-starter')" class="w-full text-left px-4 py-2 text-xs sm:text-sm hover:bg-crimson-700 hover:text-white transition-colors cursor-pointer">Starter Growth Package</button>
-            <button onclick="openPackageAnchor('pkg-social')" class="w-full text-left px-4 py-2 text-xs sm:text-sm hover:bg-crimson-700 hover:text-white transition-colors cursor-pointer">Social Pro Package</button>
-            <button onclick="openPackageAnchor('pkg-scale')" class="w-full text-left px-4 py-2 text-xs sm:text-sm hover:bg-crimson-700 hover:text-white transition-colors cursor-pointer">Scale 360 Package</button>
-            <button onclick="openPackageAnchor('pkg-enterprise')" class="w-full text-left px-4 py-2 text-xs sm:text-sm hover:bg-crimson-700 hover:text-white transition-colors cursor-pointer">Enterprise Retainer</button>
-            <div class="my-1 border-t border-obsidian-950/10"></div>
-            <button onclick="openPackageAnchor('custom-builder')" class="w-full text-left px-4 py-2 text-xs sm:text-sm font-semibold text-crimson-700 hover:bg-crimson-700 hover:text-white transition-colors cursor-pointer">✦ Customized Package</button>
+
+          <div id="packages-dropdown-menu" class="hidden absolute left-0 mt-3 w-56 rounded-2xl bg-neutral-950 text-ivory-50 shadow-2xl border border-gold-400/40 overflow-hidden py-1.5 z-50">
+            <button onclick="openPackageAnchor('packages-top')" class="w-full text-left px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-gold-300 hover:bg-white/10 transition-colors cursor-pointer">
+              View All Retainers
+            </button>
+            <div class="h-px bg-white/10 my-1"></div>
+            <button onclick="openPackageAnchor('pkg-starter')" class="w-full text-left px-4 py-2 text-xs font-medium hover:bg-white/10 transition-colors cursor-pointer">
+              Starter Growth Package
+            </button>
+            <button onclick="openPackageAnchor('pkg-social')" class="w-full text-left px-4 py-2 text-xs font-medium hover:bg-white/10 transition-colors cursor-pointer">
+              Social Pro Package
+            </button>
+            <button onclick="openPackageAnchor('pkg-scale')" class="w-full text-left px-4 py-2 text-xs font-medium hover:bg-white/10 transition-colors cursor-pointer">
+              Scale 360 Package
+            </button>
+            <button onclick="openPackageAnchor('pkg-enterprise')" class="w-full text-left px-4 py-2 text-xs font-medium hover:bg-white/10 transition-colors cursor-pointer">
+              Enterprise Retainer
+            </button>
+            <div class="h-px bg-white/10 my-1"></div>
+            <button onclick="openPackageAnchor('custom-package-builder')" class="w-full text-left px-4 py-2 text-xs font-semibold text-gold-300 hover:bg-white/10 transition-colors cursor-pointer">
+              ✦ Customized Campaign
+            </button>
           </div>
         </div>
       </div>
 
-      <!-- Center Circular Portrait Brand Emblem (assets/2.webp) -->
-      <button onclick="switchView('home'); scrollToSection('hero-section')" title="Shanmuk Murugula — Home" class="relative shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-full p-[2px] bg-gradient-to-tr from-gold-600 via-gold-300 to-gold-500 shadow-[0_0_22px_rgba(212,175,55,0.45)] hover:scale-105 transition-transform cursor-pointer">
-        <div class="w-full h-full rounded-full overflow-hidden bg-obsidian-950 border border-obsidian-950">
-          <img src="assets/2.webp" onerror="handleBrandLogoError(this)" alt="Shanmuk Murugula Brand Logo" class="brand-logo-img w-full h-full object-cover object-center" />
-        </div>
+      <!-- Center Circular Portrait Brand Medallion -->
+      <button onclick="switchView('home'); scrollToSection('hero-section')" title="Shanmuk Murugula — Digital Marketing Executive" class="relative shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-full p-0.5 bg-gradient-to-tr from-gold-600 via-gold-300 to-gold-500 shadow-[0_0_20px_rgba(212,175,55,0.4)] hover:scale-110 transition-transform cursor-pointer">
+        <img src="file_00000000383c81f59cea6d7333c17d9f.png" onerror="handleBrandLogoError(this)" alt="Shanmuk Murugula Logo" class="brand-logo-img w-full h-full rounded-full object-cover object-center bg-black" />
       </button>
 
-      <!-- Right Links & CTA -->
-      <div class="flex items-center gap-1.5 sm:gap-4">
-        <button onclick="switchView('home'); scrollToSection('works-section')" class="nav-link text-xs sm:text-sm font-medium text-ivory-100/85 hover:text-gold-300 px-2.5 py-1.5 rounded-full transition-colors cursor-pointer">
+      <!-- Right Navigation & CTAs -->
+      <div class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm font-medium">
+        <button onclick="switchView('home'); scrollToSection('works-section')" class="text-ivory-200/80 hover:text-gold-300 transition-colors px-2 py-1 cursor-pointer">
           Work
         </button>
-        <button onclick="switchView('contact')" class="nav-link hidden sm:inline-block text-xs sm:text-sm font-medium text-ivory-100/85 hover:text-gold-300 px-2.5 py-1.5 rounded-full transition-colors cursor-pointer">
+        <button onclick="switchView('contact')" class="hidden md:inline-block text-ivory-200/80 hover:text-gold-300 transition-colors px-2 py-1 cursor-pointer">
           Contact Us
         </button>
-        <button onclick="switchView('contact')" class="bg-crimson-700 hover:bg-crimson-600 text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-5 py-2 rounded-full border border-gold-400/35 shadow-md transition-all hover:shadow-[0_0_20px_rgba(181,26,50,0.65)] cursor-pointer">
+        <button onclick="openEnquiryModal('Executive Growth Strategy Call')" class="btn-shimmer bg-crimson-700 hover:bg-crimson-600 text-white text-xs font-semibold px-3.5 sm:px-5 py-2 rounded-full shadow-lg border border-gold-400/40 transition-all cursor-pointer">
           Get In Touch
         </button>
-        <!-- Cinema LUT / Theme Toggle Gear -->
-        <button onclick="cycleLutFilter()" id="lut-toggle-btn" title="Switch Cinema Color Grade (Crimson / Golden / Noir)" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-gold-300 transition-transform hover:rotate-90 cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-            <circle cx="12" cy="12" r="3" stroke-width="1.8" />
+        <!-- Cinema LUT Color Grade Toggle -->
+        <button onclick="cycleLutFilter()" title="Switch Cinema Grade LUT" aria-label="Switch Cinema LUT" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/5 hover:bg-gold-400/20 border border-white/15 flex items-center justify-center text-gold-300 transition-colors cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
           </svg>
         </button>
       </div>
@@ -338,337 +587,410 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 1: HOME / ABOUT / SERVICES / EXHIBITION / WORKS                  -->
+  <!-- VIEW 1: HOME / EXECUTIVE PROFILE / SERVICES / CLIENT WORKS            -->
   <!-- ===================================================================== -->
-  <main id="view-home" class="view-container">
+  <main id="view-home" class="view-container bg-black">
 
-    <!-- 1. HERO SECTION -->
-    <section id="hero-section" class="hero-crimson-bg relative min-h-screen pt-28 pb-12 flex flex-col justify-between overflow-hidden">
-      <!-- Ambient Light Rays & Subtle Vignette -->
-      <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,rgba(243,210,122,0.12),transparent_60%)]"></div>
+    <!-- 1. HERO SECTION: CENTERED FOREGROUND PHOTO + OVERSIZED "SHANMUK" + BOTTOM THUMBNAILS -->
+    <section id="hero-section" class="hero-dark-cinematic-bg relative min-h-screen pt-20 sm:pt-24 pb-5 flex flex-col justify-between overflow-hidden">
 
-      <!-- Centerpiece: Giant Metallic Wordmark Behind Crowned Portrait Emblem -->
-      <div class="relative max-w-7xl mx-auto w-full px-4 my-auto flex flex-col items-center justify-center pt-4 pb-6">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-obsidian-950/60 border border-gold-400/35 text-[11px] font-mono tracking-widest uppercase text-gold-300 mb-4 shadow-lg">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>DIGITAL MARKETING EXECUTIVE • @shanmukmurugula • +91 8639199450</span>
-        </div>
+      <!-- Layered Centerpiece Composition -->
+      <div class="relative flex-1 w-full flex flex-col items-center justify-end select-none">
 
-        <!-- Layered Wordmark + Central Portrait Logo -->
-        <div class="relative w-full flex items-center justify-center select-none py-4 sm:py-8">
-          <h1 class="metallic-gold-wordmark font-display font-extrabold text-[10.5vw] sm:text-[9.5vw] lg:text-[7.4rem] leading-none tracking-tighter uppercase text-center whitespace-nowrap opacity-90">
+        <!-- LAYER 1 (z-1): OVERSIZED BACKGROUND TYPOGRAPHY DISPLAYING "SHANMUK" -->
+        <div class="hero-wordmark-enter absolute inset-x-0 top-[9%] sm:top-[11%] md:top-[10%] z-[1] flex flex-col items-center justify-center pointer-events-none px-2">
+          <span class="font-mono text-[10px] sm:text-xs tracking-[0.35em] uppercase text-gold-300/80 mb-1 sm:mb-2">
+            DIGITAL MARKETING EXECUTIVE &amp; VISUAL CREATOR
+          </span>
+          <h1 id="hero-giant-wordmark" class="hero-condensed-wordmark text-[24vw] sm:text-[22vw] lg:text-[18.5rem] leading-[0.86] uppercase text-center whitespace-nowrap will-change-transform">
             SHANMUK
           </h1>
+        </div>
 
-          <!-- Central Double-Ringed Gold Portrait Medallion -->
-          <div class="absolute z-10 w-36 h-36 sm:w-52 sm:h-52 md:w-64 md:h-64 rounded-full p-1.5 bg-gradient-to-b from-gold-200 via-gold-400 to-gold-600 shadow-[0_25px_70px_rgba(0,0,0,0.85)] animate-float-slow">
-            <div class="relative w-full h-full rounded-full overflow-hidden bg-obsidian-950 border-2 border-obsidian-950 group">
-              <img src="assets/2.webp" onerror="handleBrandLogoError(this)" alt="Shanmuk Murugula — Digital Marketing Executive" class="brand-logo-img w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
-              <button onclick="document.getElementById('brand-logo-file-input').click()" class="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-obsidian-950/90 border border-gold-400/50 text-[10px] font-mono text-gold-300 whitespace-nowrap cursor-pointer">
-                Swap Logo Photo
-              </button>
+        <!-- Subtle Cinematic Rim Glow & Ground Shadow Behind Foreground Cutout -->
+        <div aria-hidden="true" class="pointer-events-none absolute bottom-10 left-1/2 -translate-x-1/2 z-[15] w-[280px] sm:w-[420px] md:w-[500px] h-[380px] sm:h-[520px] rounded-full bg-crimson-700/20 blur-[95px]"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute bottom-7 left-1/2 -translate-x-1/2 z-[18] w-48 sm:w-72 h-8 rounded-full bg-black/95 blur-xl"></div>
+
+        <!-- LAYER 2 (z-15): DYNAMIC TILTED VIEWFINDER POP-UP CARDS ON THUMBNAIL HOVER -->
+        <div id="hero-popup-left" class="hero-viewfinder-popup hidden md:block absolute left-8 lg:left-16 top-[22%] z-[15] w-60 lg:w-72 aspect-[16/10] rounded-2xl overflow-hidden bg-neutral-950 border border-white/25 shadow-[0_28px_70px_rgba(0,0,0,0.9)]">
+          <img id="hero-popup-left-img" src="" alt="Campaign Preview" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent p-3.5 flex flex-col justify-between">
+            <div class="flex justify-between text-gold-300 font-mono text-[10px]">
+              <span>┌</span>
+              <span id="hero-popup-left-tag">CLIENT REEL</span>
+              <span>┐</span>
+            </div>
+            <div>
+              <p id="hero-popup-left-title" class="font-display font-extrabold text-sm text-white truncate">ARANYA CAFE</p>
+              <div class="flex justify-between items-center text-gold-300 font-mono text-[10px] mt-0.5">
+                <span>└</span>
+                <span id="hero-popup-left-metric" class="truncate px-1">9:16 Promo Reel</span>
+                <span>┘</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <p class="mt-2 font-mono text-xs sm:text-sm tracking-[0.28em] uppercase text-ivory-200/80 text-center">
-          MURUGULA SHANMUK • CHIRALA &amp; BAPATLA, AP
-        </p>
-      </div>
-
-      <!-- Horizontal Interactive Client Reels Strip (Matches Cliccpixel Bottom Strip) -->
-      <div class="relative z-20 max-w-7xl mx-auto w-full px-4 mt-4">
-        <div id="hero-reel-strip" class="flex items-center gap-3 sm:gap-4 overflow-x-auto no-scrollbar py-2 px-1">
-          <!-- Populated dynamically by renderHeroStrip() -->
-        </div>
-
-        <!-- Floating Glass Identity Pill -->
-        <div class="flex justify-center -mt-3 mb-6">
-          <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-obsidian-950/85 backdrop-blur-xl border border-gold-400/40 shadow-2xl text-xs sm:text-sm font-medium text-ivory-50">
-            <span class="w-2 h-2 rounded-full bg-crimson-500"></span>
-            <span>We Are Shanmuk Murugula Studio</span>
+        <div id="hero-popup-right" class="hero-viewfinder-popup hidden md:block absolute right-6 lg:right-14 top-[22%] z-[15] w-60 lg:w-72 aspect-[16/10] rounded-2xl overflow-hidden bg-neutral-950 border border-gold-400/50 shadow-[0_28px_70px_rgba(0,0,0,0.95)]">
+          <img id="hero-popup-right-img" src="" alt="Campaign Preview" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent p-3.5 flex flex-col justify-between">
+            <div class="flex justify-between text-gold-300 font-mono text-[10px]">
+              <span>┌</span>
+              <span id="hero-popup-right-tag">CLIENT REEL</span>
+              <span>┐</span>
+            </div>
+            <div>
+              <p id="hero-popup-right-title" class="font-display font-extrabold text-sm text-white truncate">VASU FASHIONS</p>
+              <div class="flex justify-between items-center text-gold-300 font-mono text-[10px] mt-0.5">
+                <span>└</span>
+                <span id="hero-popup-right-metric" class="truncate px-1">185K+ Views</span>
+                <span>┘</span>
+              </div>
+            </div>
           </div>
         </div>
+
+        <!-- LAYER 3 (z-20): LARGE CENTERED FOREGROUND PHOTOGRAPH (UNMODIFIED ORIGINAL CUTOUT) -->
+        <div class="hero-character-enter relative z-[20] pointer-events-none flex flex-col items-center justify-end w-full px-4 mx-auto">
+          <img
+            src="Confident Photographer Character Cutout_2.png"
+            onerror="handleExecutiveCutoutError(this)"
+            alt="Shanmuk Murugula — Digital Marketing Executive & Photographer"
+            style="filter: none;"
+            class="hero-foreground-cutout h-[60vh] sm:h-[74vh] md:h-[80vh] lg:h-[84vh] w-auto max-w-[92vw] object-contain object-bottom drop-shadow-[0_26px_46px_rgba(0,0,0,0.98)]"
+          />
+        </div>
+
+        <!-- LAYER 4 (z-10): PHOTOGRAPHY & CLIENT PROJECT THUMBNAILS ALONG THE BOTTOM -->
+        <div class="hero-strip-enter absolute inset-x-0 bottom-8 sm:bottom-10 z-[10] w-full">
+          <div id="hero-reel-strip" class="flex items-center justify-start lg:justify-between gap-3.5 sm:gap-5 overflow-x-auto px-3 sm:px-6 py-3 no-scrollbar">
+            <!-- Populated dynamically by renderHeroStrip() -->
+          </div>
+        </div>
+
+        <!-- Foreground Floating Identity Pill Badge ("● We Are Shanmuk") -->
+        <div class="relative z-[30] -mt-3 mb-2 flex items-center justify-center gap-2">
+          <button onclick="scrollToSection('about-section')" class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-black/90 hover:bg-neutral-950 border border-gold-400/40 text-xs font-medium text-ivory-50 shadow-[0_12px_30px_rgba(0,0,0,0.95)] backdrop-blur-md transition-all cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-crimson-500 shadow-[0_0_8px_#ef4444]"></span>
+            <span>We Are Shanmuk</span>
+          </button>
+          <button onclick="document.getElementById('original-photo-file-input').click()" title="Upload another original cutout photo" class="px-3 py-2 rounded-full bg-black/85 hover:bg-neutral-900 border border-white/15 text-[10px] font-mono text-gold-300 shadow-lg transition-colors cursor-pointer">
+            Swap Photo
+          </button>
+        </div>
       </div>
 
-      <!-- Sub-Hero Headline & Action Buttons (Matches Video 00:05) -->
-      <div class="relative z-20 max-w-5xl mx-auto w-full px-4 pt-4 pb-6 text-center border-t border-white/10">
-        <div class="flex items-center justify-between text-[10px] font-mono tracking-[0.25em] uppercase text-ivory-200/60 mb-5">
+      <!-- Bottom Status Bar: Left "SCROLL TO DISCOVER ────" + Right Quick Links -->
+      <div class="relative z-30 w-full px-5 sm:px-10 pt-1 flex flex-wrap items-center justify-between gap-3 text-[10px] font-mono uppercase tracking-[0.22em] text-ivory-200/70">
+        <div class="flex items-center gap-3">
           <span>SCROLL TO DISCOVER</span>
-          <span>9:16 REELS • META ADS • SEO</span>
+          <span class="inline-block w-14 h-px bg-white/30"></span>
         </div>
-
-        <h2 class="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl tracking-tight text-white leading-[1.08]">
-          Framing
-          <span class="inline-flex items-center align-middle mx-1 px-2 py-1 rounded-xl bg-crimson-800/80 border border-gold-400/40 shadow-lg">
-            <img src="assets/2.webp" onerror="handleBrandLogoError(this)" alt="Brand Crest" class="brand-logo-img w-8 h-8 sm:w-11 sm:h-11 rounded-lg object-cover" />
-          </span>
-          Campaigns That Tell Your
-          <span class="block text-gold-300 mt-1">Unique Brand Story.</span>
-        </h2>
-
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-          <button onclick="scrollToSection('works-section')" class="px-6 sm:px-8 py-3.5 rounded-full bg-crimson-700 hover:bg-crimson-600 text-white font-semibold text-xs sm:text-sm border border-gold-400/40 shadow-xl transition-all hover:-translate-y-0.5 cursor-pointer">
-            View My Works
-          </button>
-          <button onclick="openReelLightbox(0)" title="Launch 9:16 Client Reel Showcase" class="w-12 h-12 rounded-full bg-white/10 hover:bg-gold-400 hover:text-obsidian-950 border border-white/20 flex items-center justify-center text-gold-300 transition-all cursor-pointer">
-            ▶
-          </button>
-          <button onclick="openEnquiryModal('Free Growth & Reel Strategy Session')" class="px-6 sm:px-8 py-3.5 rounded-full bg-ivory-50 hover:bg-gold-200 text-obsidian-950 font-semibold text-xs sm:text-sm shadow-xl transition-all hover:-translate-y-0.5 cursor-pointer">
-            Book a Session
-          </button>
+        <div class="flex items-center gap-4 pr-16 sm:pr-24">
+          <button onclick="scrollToSection('works-section')" class="text-gold-300 hover:text-white transition-colors cursor-pointer">MY WORKS (10) ↗</button>
+          <a href="tel:+918639199450" class="text-ivory-100/85 hover:text-gold-300 transition-colors">+91 8639199450</a>
         </div>
       </div>
     </section>
 
-    <!-- 2. ABOUT SECTION ("Hi, I'm Shanmuk Murugula" on Warm Cream Blueprint) -->
-    <section id="about-section" class="blueprint-cream-bg text-obsidian-950 py-20 sm:py-28 px-4 relative overflow-hidden">
-      <div class="max-w-6xl mx-auto text-center reveal-up">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-crimson-700/10 border border-crimson-700/25 text-crimson-700 font-mono text-xs font-bold uppercase tracking-widest mb-3">
-          ABOUT THE STRATEGIST &amp; CREATOR
-        </span>
-        <h2 class="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-obsidian-950">
-          Hi, I’m <span class="text-crimson-700">Shanmuk Murugula</span>
-        </h2>
-        <p class="mt-2 font-serif italic text-lg sm:text-2xl text-obsidian-800">
-          Digital Marketing Executive &amp; Short-Form Video Creator
-        </p>
-        <p class="mt-5 max-w-2xl mx-auto text-sm sm:text-base text-obsidian-800/85 leading-relaxed">
-          B.Tech (Data Science) graduate from St. Ann’s College of Engineering &amp; Technology blending analytical thinking with high-retention 9:16 Instagram Reels, Meta Business Suite ads, and local SEO to scale retail, hospitality, and automotive brands across Chirala, Bapatla &amp; Andhra Pradesh.
-        </p>
+    <!-- CONTINUOUS EXECUTIVE CAPABILITIES TICKER -->
+    <div class="border-y border-white/10 bg-black py-3 overflow-hidden">
+      <div class="animate-marquee-track font-mono text-[11px] font-semibold tracking-[0.22em] text-gold-300/90 uppercase">
+        <span class="mx-6">✦ META BUSINESS SUITE &amp; PAID ADS</span>
+        <span class="mx-6 text-white">✦ 9:16 HIGH-RETENTION PROMO REELS</span>
+        <span class="mx-6">✦ B.TECH DATA SCIENCE ANALYTICS</span>
+        <span class="mx-6 text-white">✦ LOCAL SEO &amp; GOOGLE BUSINESS RANKING</span>
+        <span class="mx-6">✦ 3D LOGO REVEALS &amp; MOTION VFX</span>
+        <span class="mx-6 text-white">✦ CONVERSION FUNNEL &amp; LANDING PAGES</span>
+        <span class="mx-6">✦ META BUSINESS SUITE &amp; PAID ADS</span>
+        <span class="mx-6 text-white">✦ 9:16 HIGH-RETENTION PROMO REELS</span>
+        <span class="mx-6">✦ B.TECH DATA SCIENCE ANALYTICS</span>
+        <span class="mx-6 text-white">✦ LOCAL SEO &amp; GOOGLE BUSINESS RANKING</span>
+        <span class="mx-6">✦ 3D LOGO REVEALS &amp; MOTION VFX</span>
+        <span class="mx-6 text-white">✦ CONVERSION FUNNEL &amp; LANDING PAGES</span>
+      </div>
+    </div>
 
-        <!-- Primary Action Row + Client Counter -->
-        <div class="mt-7 flex flex-wrap items-center justify-center gap-4">
-          <button onclick="scrollToSection('works-section')" class="px-7 py-3 rounded-full bg-crimson-700 hover:bg-crimson-800 text-white font-semibold text-xs sm:text-sm shadow-lg transition-all cursor-pointer">
-            Explore Client Reels
-          </button>
-          <div class="flex items-center gap-2.5 bg-white/80 backdrop-blur px-4 py-2 rounded-full border border-obsidian-950/10 shadow-sm">
-            <div class="flex -space-x-2">
-              <span class="w-7 h-7 rounded-full bg-crimson-700 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">AC</span>
-              <span class="w-7 h-7 rounded-full bg-amber-600 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">VF</span>
-              <span class="w-7 h-7 rounded-full bg-sky-700 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">YM</span>
-            </div>
-            <span class="text-xs font-bold text-obsidian-950">7+ Active Local Brands Scaled</span>
-          </div>
-        </div>
+    <!-- 2. EXECUTIVE PROFILE & LIVE CAMPAIGN TELEMETRY SECTION (PLAIN FULL DARK BLACK) -->
+    <section id="about-section" class="bg-black text-ivory-50 py-20 sm:py-28 relative overflow-hidden border-b border-white/10">
+      <div class="max-w-6xl mx-auto px-4 reveal-up">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Left Executive Story & Resume Credentials -->
+          <div class="lg:col-span-7">
+            <span class="inline-block px-3 py-1 rounded-full bg-crimson-700/20 border border-crimson-600/40 text-gold-300 font-mono text-xs font-bold uppercase tracking-widest">
+              EXECUTIVE PROFILE • DIGITAL MARKETING &amp; DATA SCIENCE
+            </span>
+            <h2 class="mt-3 font-display font-extrabold text-3xl sm:text-5xl text-white leading-tight tracking-tight">
+              Hi, I’m <span class="text-gold-300">Shanmuk Murugula</span>
+            </h2>
+            <p class="mt-1 font-serif italic text-lg sm:text-xl text-ivory-200/80">
+              Digital Marketing Executive • Content Strategist • B.Tech (Data Science)
+            </p>
+            <p class="mt-4 text-sm sm:text-base text-ivory-200/80 leading-relaxed">
+              I combine <strong class="text-white">Data Science analytical rigor</strong> with <strong class="text-white">cinema-grade 9:16 short-form video production</strong> to turn local and regional businesses into high-footfall, high-conversion brands. From scripting viral Telugu &amp; English hooks to running targeted Meta Business Suite ad funnels and Local SEO sprints, every campaign is engineered for measurable revenue.
+            </p>
 
-        <!-- Central 3D Medallion + 3 Floating Skill Callouts -->
-        <div class="relative max-w-4xl mx-auto mt-14 mb-10 py-6 flex flex-col md:flex-row items-center justify-center gap-6">
-          <!-- Left Floating Callouts -->
-          <div class="flex flex-col gap-5 md:w-1/3 z-10">
-            <div class="bg-white/95 backdrop-blur rounded-2xl p-4 shadow-xl border border-obsidian-950/10 text-left animate-float-slow">
-              <div class="flex items-center gap-2 text-crimson-700 font-bold text-xs uppercase tracking-wider">
-                <span>🎬</span>
-                <span>High-Retention Reels</span>
+            <!-- Animated KPI Row -->
+            <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="rounded-2xl bg-neutral-950 border border-white/10 p-3.5">
+                <p class="font-display font-extrabold text-xl sm:text-2xl text-gold-300"><span class="kpi-counter" data-target="1.4" data-decimals="1" data-suffix="M+">1.4M+</span></p>
+                <p class="text-[10px] font-mono uppercase tracking-wider text-ivory-200/65 mt-0.5">Campaign Views</p>
               </div>
-              <p class="mt-1 text-xs text-obsidian-800/80">9:16 Telugu &amp; English promo shoots, CapCut motion edits &amp; kinetic hooks.</p>
-            </div>
-            <div class="bg-white/95 backdrop-blur rounded-2xl p-4 shadow-xl border border-obsidian-950/10 text-left animate-float-delayed">
-              <div class="flex items-center gap-2 text-crimson-700 font-bold text-xs uppercase tracking-wider">
-                <span>📊</span>
-                <span>Data Science Analytics</span>
+              <div class="rounded-2xl bg-neutral-950 border border-white/10 p-3.5">
+                <p class="font-display font-extrabold text-xl sm:text-2xl text-white"><span class="kpi-counter" data-target="3.8" data-decimals="1" data-suffix="x">3.8x</span></p>
+                <p class="text-[10px] font-mono uppercase tracking-wider text-ivory-200/65 mt-0.5">Avg. Paid ROAS</p>
               </div>
-              <p class="mt-1 text-xs text-obsidian-800/80">Python, ML fundamentals (AIMERS) &amp; full-stack landing page optimization.</p>
+              <div class="rounded-2xl bg-neutral-950 border border-white/10 p-3.5">
+                <p class="font-display font-extrabold text-xl sm:text-2xl text-gold-300"><span class="kpi-counter" data-target="25" data-decimals="0" data-suffix="+">25+</span></p>
+                <p class="text-[10px] font-mono uppercase tracking-wider text-ivory-200/65 mt-0.5">Brands Scaled</p>
+              </div>
+              <div class="rounded-2xl bg-neutral-950 border border-white/10 p-3.5">
+                <p class="font-display font-extrabold text-xl sm:text-2xl text-white"><span class="kpi-counter" data-target="94" data-decimals="0" data-suffix="%">94%</span></p>
+                <p class="text-[10px] font-mono uppercase tracking-wider text-ivory-200/65 mt-0.5">Hook Retention</p>
+              </div>
+            </div>
+
+            <!-- Credential Pills from Resume -->
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl bg-neutral-950 border border-white/15 text-xs font-mono font-semibold text-ivory-100">
+                🎓 B.Tech Data Science (St. Ann's)
+              </span>
+              <span class="px-3 py-1.5 rounded-xl bg-neutral-950 border border-white/15 text-xs font-mono font-semibold text-ivory-100">
+                🤖 ML Intern — AIMERS
+              </span>
+              <span class="px-3 py-1.5 rounded-xl bg-neutral-950 border border-white/15 text-xs font-mono font-semibold text-ivory-100">
+                💻 Full-Stack Intern — SkillIntern
+              </span>
+              <span class="px-3 py-1.5 rounded-xl bg-crimson-700 text-white text-xs font-mono font-bold">
+                📊 Meta Ads • SEO • CapCut Pro
+              </span>
+            </div>
+
+            <!-- Action Row -->
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <button onclick="scrollToSection('works-section')" class="btn-shimmer bg-crimson-700 hover:bg-crimson-600 text-white font-semibold text-xs sm:text-sm px-6 py-3 rounded-full border border-gold-400/40 shadow-lg transition-all cursor-pointer">
+                View Client Case Studies
+              </button>
+              <a href="tel:+918639199450" class="px-5 py-3 rounded-full bg-gold-400 hover:bg-gold-300 text-black font-mono text-xs sm:text-sm font-bold shadow-sm transition-colors">
+                📞 +91 8639199450
+              </a>
             </div>
           </div>
 
-          <!-- Center Portrait Logo Medallion -->
-          <div class="relative w-56 h-56 sm:w-72 sm:h-72 rounded-full p-2 bg-gradient-to-tr from-crimson-800 via-gold-400 to-obsidian-950 shadow-2xl shrink-0">
-            <div class="w-full h-full rounded-full overflow-hidden bg-obsidian-950 border-4 border-ivory-50">
-              <img src="assets/2.webp" onerror="handleBrandLogoError(this)" alt="Shanmuk Murugula Portrait" class="brand-logo-img w-full h-full object-cover" />
-            </div>
-            <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-obsidian-950 text-gold-300 font-mono text-[11px] font-bold border border-gold-400/50 shadow-lg whitespace-nowrap">
-              @shanmukmurugula
-            </div>
-          </div>
+          <!-- Right Framed Executive Photo (my_image-1.webp) & Growth Telemetry -->
+          <div class="lg:col-span-5">
+            <div class="tilt-card relative rounded-3xl bg-neutral-950 text-ivory-50 p-5 sm:p-6 border border-gold-400/35 shadow-2xl overflow-hidden">
+              <div class="tilt-glare"></div>
 
-          <!-- Right Floating Callouts -->
-          <div class="flex flex-col gap-5 md:w-1/3 z-10">
-            <div class="bg-white/95 backdrop-blur rounded-2xl p-4 shadow-xl border border-obsidian-950/10 text-left animate-float-delayed">
-              <div class="flex items-center gap-2 text-crimson-700 font-bold text-xs uppercase tracking-wider">
-                <span>🚀</span>
-                <span>Meta Business Suite</span>
+              <!-- Executive Framed Portrait -->
+              <div class="relative aspect-[4/4] rounded-2xl overflow-hidden border border-white/15 bg-black mb-5">
+                <img
+                  src="my_image-1.webp"
+                  onerror="handleExecutivePortraitError(this)"
+                  alt="Shanmuk Murugula — Executive Portrait"
+                  class="w-full h-full object-cover object-top"
+                />
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent p-4 flex items-center justify-between">
+                  <div>
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-gold-300">SHANMUK MURUGULA</span>
+                    <p class="font-display font-bold text-sm text-white">Digital Marketing Executive</p>
+                  </div>
+                  <img src="file_00000000383c81f59cea6d7333c17d9f.png" onerror="handleBrandLogoError(this)" alt="Crest" class="brand-logo-img w-10 h-10 rounded-full object-cover border border-gold-400" />
+                </div>
               </div>
-              <p class="mt-1 text-xs text-obsidian-800/80">Hyper-local Chirala &amp; Bapatla ad targeting, festive offers &amp; lead funnels.</p>
-            </div>
-            <div class="bg-white/95 backdrop-blur rounded-2xl p-4 shadow-xl border border-obsidian-950/10 text-left animate-float-slow">
-              <div class="flex items-center gap-2 text-crimson-700 font-bold text-xs uppercase tracking-wider">
-                <span>🔍</span>
-                <span>SEO &amp; Brand Growth</span>
-              </div>
-              <p class="mt-1 text-xs text-obsidian-800/80">Search visibility, Google Business Profile ranking &amp; content calendars.</p>
-            </div>
-          </div>
-        </div>
 
-        <!-- Bottom Filmstrip Timeline Ruler (Matches Video 00:07) -->
-        <div class="mt-10 pt-4 border-t-2 border-obsidian-950/20">
-          <div class="flex items-center justify-between text-[10px] font-mono text-obsidian-950/60 select-none">
-            <span>00:00</span><span>|</span><span>00:15</span><span>|</span><span class="text-crimson-700 font-bold">▲ 00:30 REEL HOOK</span><span>|</span><span>00:45</span><span>|</span><span>01:00</span>
+              <!-- Performance Bars -->
+              <div class="space-y-3.5">
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1">
+                    <span class="text-ivory-100">Instagram Reels Organic Reach</span>
+                    <span class="text-gold-300 font-bold">+340% Lift</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-crimson-500 to-gold-400 rounded-full" style="width: 94%;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1">
+                    <span class="text-ivory-100">Meta Business Suite Lead ROAS</span>
+                    <span class="text-gold-300 font-bold">3.8x ROAS</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-gold-500 to-gold-200 rounded-full" style="width: 88%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. SERVICES FANNED CARD DECK (Matches Video 00:08 - 00:11) -->
-    <section id="services-section" class="obsidian-grid-bg py-20 sm:py-28 px-4 relative overflow-hidden">
+    <!-- 3. STRATEGIC CREATIVE & MARKETING SERVICES (5-CARD FANNED DECK) -->
+    <section id="services-section" class="bg-black py-20 sm:py-28 px-4 relative overflow-hidden border-b border-white/10">
       <div class="max-w-6xl mx-auto text-center reveal-up">
-        <div class="inline-flex items-center gap-2 text-crimson-500 font-mono text-xs uppercase tracking-widest font-bold mb-2">
-          <span>●</span>
-          <span>Our Services</span>
-        </div>
-        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white max-w-3xl mx-auto leading-tight">
-          Strategic Digital Services Designed to <span class="text-gold-300">Elevate Modern Brands</span>
+        <span class="text-xs font-mono uppercase tracking-[0.25em] text-gold-300 font-bold">EXECUTIVE GROWTH SUITE</span>
+        <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+          Strategic Marketing Services <span class="text-gold-300">Built to Convert.</span>
         </h2>
+        <p class="mt-3 text-xs sm:text-sm text-ivory-200/75 max-w-2xl mx-auto">
+          Click any pillar below to inspect how I plan, produce, and scale measurable digital campaigns.
+        </p>
 
-        <!-- Interactive Fanned 5-Card Deck -->
-        <div id="services-fanned-deck" class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5 items-stretch">
+        <!-- 5-Card Fanned Perspective Deck -->
+        <div id="services-fanned-deck" class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           <!-- Populated dynamically by renderServicesDeck() -->
         </div>
 
-        <!-- Active Service Description Bar -->
-        <div class="mt-10 max-w-2xl mx-auto rounded-2xl bg-white/5 border border-gold-400/25 p-5 backdrop-blur-md">
-          <p id="active-service-desc" class="text-xs sm:text-sm text-ivory-100/90 leading-relaxed">
-            Click any service card above to inspect deliverables — from 9:16 viral reel production to Meta Ads lead generation.
+        <!-- Active Service Detail Strip -->
+        <div class="mt-8 max-w-3xl mx-auto rounded-2xl bg-neutral-950 border border-gold-400/35 px-6 py-4 text-xs sm:text-sm text-ivory-100 shadow-xl">
+          <p id="active-service-desc">
+            <strong class="text-gold-300">3D Logo &amp; Motion VFX:</strong> Metallic-gold 3D logo reveals, animated offer badges, and 3D store location maps (featured in Sri Vishnu Motors &amp; Swaraj Military Hotel).
           </p>
         </div>
       </div>
     </section>
 
-    <!-- 4. BOOKING AVAILABILITY VIEWFINDER CALENDAR (Matches Video 00:12 - 00:16) -->
-    <section id="booking-section" class="blueprint-cream-bg text-obsidian-950 py-20 sm:py-28 px-4">
-      <div class="max-w-5xl mx-auto text-center reveal-up">
-        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-obsidian-950">Booking Availability</h2>
-        <p class="mt-2 text-sm text-obsidian-800/80">Find your campaign kickoff date. Frame your brand growth.</p>
-        <p class="mt-1 text-xs font-mono uppercase tracking-widest text-crimson-700 font-bold">Availability by phone • +91 8639199450</p>
+    <!-- 4. CAMPAIGN BOOKING AVAILABILITY (INTERACTIVE VIEWFINDER CALENDAR) -->
+    <section id="booking-section" class="bg-black text-ivory-50 py-20 sm:py-28 px-4 border-b border-white/10">
+      <div class="max-w-5xl mx-auto reveal-up">
+        <div class="text-center mb-10">
+          <span class="text-xs font-mono uppercase tracking-[0.25em] text-gold-300 font-bold">STRATEGY &amp; SHOOT SCHEDULE</span>
+          <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+            Campaign Kickoff Availability
+          </h2>
+          <p class="mt-2 text-xs sm:text-sm text-ivory-200/75">Select your preferred campaign launch or on-site shoot date below.</p>
+        </div>
 
-        <!-- Viewfinder Outer Frame -->
-        <div class="mt-8 rounded-3xl bg-obsidian-950 text-ivory-50 p-4 sm:p-8 shadow-2xl border-2 border-obsidian-900 relative">
-          <!-- Viewfinder Top HUD -->
-          <div class="flex items-center justify-between text-[11px] font-mono text-gold-300/85 pb-4 mb-6 border-b border-white/10">
-            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span> SHANMUKMURUGULA</span>
-            <span>DATE FOCUS • 47</span>
+        <!-- Camera Viewfinder Frame -->
+        <div class="rounded-3xl bg-neutral-950 p-4 sm:p-8 border border-gold-400/40 shadow-2xl text-ivory-50">
+          <!-- Viewfinder HUD Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-white/10 text-[11px] font-mono text-gold-300">
+            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-crimson-500 animate-pulse"></span> REC • SHANMUK STUDIO</span>
+            <span>DATE FOCUS • IST</span>
+            <span>DIRECT: +91 8639199450</span>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <!-- Monthly Interactive Calendar (7 cols) -->
-            <div class="lg:col-span-7 rounded-2xl bg-ivory-50 text-obsidian-950 p-5 shadow-inner">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Calendar Grid -->
+            <div class="lg:col-span-7 rounded-2xl bg-black text-ivory-50 p-5 border border-white/10">
               <div class="flex items-center justify-between mb-4">
-                <button onclick="changeCalendarMonth(-1)" class="w-9 h-9 rounded-full bg-obsidian-950/10 hover:bg-crimson-700 hover:text-white font-bold transition-colors cursor-pointer">‹</button>
-                <h3 id="calendar-month-title" class="font-display font-bold text-lg sm:text-xl">December 2026</h3>
-                <button onclick="changeCalendarMonth(1)" class="w-9 h-9 rounded-full bg-obsidian-950/10 hover:bg-crimson-700 hover:text-white font-bold transition-colors cursor-pointer">›</button>
+                <button onclick="changeCalendarMonth(-1)" aria-label="Previous Month" class="w-8 h-8 rounded-full bg-white/10 hover:bg-crimson-700 text-white font-bold transition-colors cursor-pointer">‹</button>
+                <h3 id="calendar-month-title" class="font-display font-extrabold text-lg text-white">December 2026</h3>
+                <button onclick="changeCalendarMonth(1)" aria-label="Next Month" class="w-8 h-8 rounded-full bg-white/10 hover:bg-crimson-700 text-white font-bold transition-colors cursor-pointer">›</button>
               </div>
-              <div class="grid grid-cols-7 gap-1.5 text-[11px] font-mono font-bold text-obsidian-800/60 mb-2">
-                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+              <div class="grid grid-cols-7 gap-1.5 text-center text-[10px] font-mono font-bold text-ivory-200/50 mb-2">
+                <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
               </div>
-              <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5">
+              <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5 text-center">
                 <!-- Populated dynamically by renderCalendar() -->
               </div>
             </div>
 
-            <!-- Right Studio Card (5 cols) -->
-            <div class="lg:col-span-5 rounded-2xl bg-obsidian-900 border border-gold-400/25 p-6 text-left flex flex-col justify-between">
-              <div>
-                <div class="w-full h-36 rounded-xl overflow-hidden mb-5 border border-gold-400/30 relative">
-                  <img src="assets/2.webp" onerror="handleBrandLogoError(this)" alt="Shanmuk Studio" class="brand-logo-img w-full h-full object-cover" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent flex items-end p-3">
-                    <span class="text-xs font-mono font-bold text-gold-300">SHANMUK MURUGULA STUDIO</span>
+            <!-- Right Direct Booking Card -->
+            <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
+              <div class="rounded-2xl bg-black border border-white/10 p-5">
+                <div class="flex items-center gap-3 mb-3">
+                  <img src="file_00000000383c81f59cea6d7333c17d9f.png" onerror="handleBrandLogoError(this)" alt="Shanmuk Studio" class="brand-logo-img w-11 h-11 rounded-full object-cover border border-gold-400" />
+                  <div>
+                    <p class="font-display font-bold text-sm text-white">1-on-1 Growth &amp; Reel Consultation</p>
+                    <p id="selected-date-readout" class="text-xs font-mono text-gold-300">Selected Kickoff: 18 December 2026</p>
                   </div>
                 </div>
-                <h4 class="font-display font-bold text-xl text-white">Direct Campaign Booking</h4>
-                <p id="selected-date-readout" class="mt-1 text-xs font-mono text-gold-300">Selected Kickoff: 18 December 2026</p>
-                <p class="mt-2 text-xs text-ivory-200/75 leading-relaxed">
-                  Call or WhatsApp <strong class="text-white">+91 8639199450</strong> to lock your shoot schedule in Chirala, Bapatla, or remotely across India.
+                <p class="text-xs text-ivory-200/75 leading-relaxed">
+                  Book your brand audit, 9:16 promotional reel shoot, or Meta Ads launch slot in Chirala, Bapatla, or remotely across India.
                 </p>
               </div>
 
-              <div class="mt-6 flex flex-col gap-2.5">
-                <a href="tel:+918639199450" class="w-full py-3 rounded-full bg-crimson-700 hover:bg-crimson-600 text-white font-semibold text-xs sm:text-sm text-center shadow-lg transition-all">
-                  Call +91 8639199450 ↗
+              <div class="flex flex-col sm:flex-row gap-3">
+                <a href="tel:+918639199450" class="flex-1 text-center py-3 px-4 rounded-xl bg-crimson-700 hover:bg-crimson-600 text-white font-semibold text-xs border border-gold-400/40 shadow-lg transition-all">
+                  Call +91 8639199450
                 </a>
-                <button onclick="openEnquiryModal('Campaign Kickoff Reservation')" class="w-full py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-gold-300 font-semibold text-xs transition-all cursor-pointer">
-                  Reserve Selected Date Online
+                <button onclick="openEnquiryModal('Priority Campaign Kickoff')" class="flex-1 py-3 px-4 rounded-xl bg-gold-400 hover:bg-gold-300 text-black font-bold text-xs shadow-lg transition-all cursor-pointer">
+                  Reserve Date ↗
                 </button>
               </div>
             </div>
           </div>
-
-          <p class="mt-5 text-[11px] font-mono text-ivory-200/50">Calendar shown in India Standard Time (IST).</p>
         </div>
       </div>
     </section>
 
-    <!-- 5. OUR WORK PROCESS WITH ROTATING METALLIC LENS RING (Matches Video 00:17 - 00:18) -->
-    <section id="process-section" class="bg-crimson-800 py-20 sm:py-28 px-4 relative overflow-hidden">
-      <div class="max-w-6xl mx-auto text-center reveal-up">
-        <span class="text-xs font-mono uppercase tracking-[0.25em] text-gold-300 font-bold">OUR PROCESS</span>
-        <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-5xl text-white">Our Work Process</h2>
+    <!-- 5. OUR GROWTH EXECUTION PROCESS (ROTATING APERTURE LENS) -->
+    <section id="process-section" class="bg-black py-20 sm:py-28 px-4 border-b border-white/10 relative overflow-hidden">
+      <div class="max-w-6xl mx-auto reveal-up">
+        <div class="text-center mb-12">
+          <span class="text-xs font-mono uppercase tracking-[0.25em] text-gold-300 font-bold">EXECUTIVE METHODOLOGY</span>
+          <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">Our Growth Process</h2>
+        </div>
 
-        <!-- Central Rotating Metallic Camera Lens Ring -->
-        <div class="my-10 flex justify-center">
-          <div id="process-lens-ring" class="relative w-52 h-52 sm:w-64 sm:h-64 rounded-full p-3 bg-gradient-to-tr from-zinc-700 via-zinc-200 to-zinc-800 shadow-[0_25px_60px_rgba(0,0,0,0.75)] transition-transform duration-700">
-            <div class="w-full h-full rounded-full border-4 border-obsidian-950 overflow-hidden relative bg-obsidian-950">
-              <img id="process-lens-preview" src="assets/2.webp" onerror="handleBrandLogoError(this)" alt="Process Preview" class="w-full h-full object-cover transition-all duration-500" />
-              <div class="absolute inset-0 ring-4 ring-inset ring-gold-400/40 rounded-full pointer-events-none"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left 2 Steps -->
+          <div class="lg:col-span-4 space-y-4">
+            <div onclick="selectProcessStep(0)" class="process-step-card rounded-2xl bg-neutral-950 text-ivory-50 p-5 border-2 border-gold-400 shadow-xl cursor-pointer transition-all">
+              <span class="text-xs font-mono font-bold text-gold-300">01 // AUDIT &amp; HOOK STRATEGY</span>
+              <h3 class="mt-1 font-display font-extrabold text-lg text-white">Market &amp; Audience Research</h3>
+              <p class="mt-1.5 text-xs text-ivory-200/75 leading-relaxed">Analyzing local competitors, customer intent, and high-retention Telugu &amp; English reel hooks before rolling cameras.</p>
             </div>
-            <span class="absolute top-1.5 left-1/2 -translate-x-1/2 text-[9px] font-mono font-bold text-obsidian-950 tracking-widest">50MM • f/1.4</span>
-            <span class="absolute bottom-1.5 left-1/2 -translate-x-1/2 text-[9px] font-mono font-bold text-obsidian-950 tracking-widest">SHANMUK STUDIO</span>
+            <div onclick="selectProcessStep(1)" class="process-step-card rounded-2xl bg-neutral-950 text-ivory-50 p-5 border-2 border-white/10 shadow-xl cursor-pointer transition-all">
+              <span class="text-xs font-mono font-bold text-gold-300">02 // CINEMA PRODUCTION</span>
+              <h3 class="mt-1 font-display font-extrabold text-lg text-white">On-Location 9:16 Shoot</h3>
+              <p class="mt-1.5 text-xs text-ivory-200/75 leading-relaxed">Crisp framing, dynamic gimbal movement, and authentic founder/customer storytelling tailored for mobile feeds.</p>
+            </div>
+          </div>
+
+          <!-- Center Rotating Metallic Aperture Lens -->
+          <div class="lg:col-span-4 flex justify-center">
+            <div class="relative w-60 h-60 sm:w-72 sm:h-72 rounded-full p-3 bg-gradient-to-tr from-zinc-900 via-zinc-700 to-gold-400 shadow-[0_25px_70px_rgba(0,0,0,0.95)] flex items-center justify-center">
+              <div id="process-lens-ring" class="w-full h-full rounded-full border-4 border-dashed border-gold-300/70 p-3 transition-transform duration-700 flex items-center justify-center">
+                <div class="w-full h-full rounded-full overflow-hidden border-2 border-gold-400 bg-black">
+                  <img id="process-lens-preview" src="file_00000000383c81f59cea6d7333c17d9f.png" onerror="handleBrandLogoError(this)" alt="Process Lens Preview" class="w-full h-full object-cover transition-transform duration-700" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 2 Steps -->
+          <div class="lg:col-span-4 space-y-4">
+            <div onclick="selectProcessStep(2)" class="process-step-card rounded-2xl bg-neutral-950 text-ivory-50 p-5 border-2 border-white/10 shadow-xl cursor-pointer transition-all">
+              <span class="text-xs font-mono font-bold text-gold-300">03 // RETENTION EDIT &amp; 3D VFX</span>
+              <h3 class="mt-1 font-display font-extrabold text-lg text-white">CapCut Pro &amp; Motion Graphics</h3>
+              <p class="mt-1.5 text-xs text-ivory-200/75 leading-relaxed">Beat-synced cuts, kinetic offer callouts, 3D metallic logo reveals, and custom location maps that hold viewer attention.</p>
+            </div>
+            <div onclick="selectProcessStep(3)" class="process-step-card rounded-2xl bg-neutral-950 text-ivory-50 p-5 border-2 border-white/10 shadow-xl cursor-pointer transition-all">
+              <span class="text-xs font-mono font-bold text-gold-300">04 // META ADS &amp; ROI SCALE</span>
+              <h3 class="mt-1 font-display font-extrabold text-lg text-white">Paid Targeting &amp; Analytics</h3>
+              <p class="mt-1.5 text-xs text-ivory-200/75 leading-relaxed">Launching geo-targeted Meta Business Suite campaigns and tracking walk-ins, calls, and ROAS with Data Science precision.</p>
+            </div>
           </div>
         </div>
-
-        <!-- 4 Process Step Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
-          <button onclick="selectProcessStep(0)" class="process-step-card rounded-2xl bg-ivory-50 text-obsidian-950 p-6 shadow-xl border-2 border-gold-400 transition-all hover:-translate-y-1 cursor-pointer">
-            <span class="text-xs font-mono font-bold text-crimson-700">01</span>
-            <h3 class="mt-2 font-display font-bold text-lg">Audit &amp; Hook Strategy</h3>
-            <p class="mt-2 text-xs text-obsidian-800/80 leading-relaxed">We analyze your niche, local competitors, and script scroll-stopping Telugu &amp; English hooks.</p>
-          </button>
-          <button onclick="selectProcessStep(1)" class="process-step-card rounded-2xl bg-ivory-50/95 text-obsidian-950 p-6 shadow-xl border-2 border-transparent hover:border-gold-400 transition-all hover:-translate-y-1 cursor-pointer">
-            <span class="text-xs font-mono font-bold text-crimson-700">02</span>
-            <h3 class="mt-2 font-display font-bold text-lg">9:16 Shoot &amp; Direction</h3>
-            <p class="mt-2 text-xs text-obsidian-800/80 leading-relaxed">On-location filming at your store, cafe, or showroom with crisp lighting and macro product shots.</p>
-          </button>
-          <button onclick="selectProcessStep(2)" class="process-step-card rounded-2xl bg-ivory-50/95 text-obsidian-950 p-6 shadow-xl border-2 border-transparent hover:border-gold-400 transition-all hover:-translate-y-1 cursor-pointer">
-            <span class="text-xs font-mono font-bold text-crimson-700">03</span>
-            <h3 class="mt-2 font-display font-bold text-lg">Motion Edit &amp; Grading</h3>
-            <p class="mt-2 text-xs text-obsidian-800/80 leading-relaxed">Dynamic CapCut &amp; VFX edits, animated offer badges, sound design, and 3D logo reveals.</p>
-          </button>
-          <button onclick="selectProcessStep(3)" class="process-step-card rounded-2xl bg-ivory-50/95 text-obsidian-950 p-6 shadow-xl border-2 border-transparent hover:border-gold-400 transition-all hover:-translate-y-1 cursor-pointer">
-            <span class="text-xs font-mono font-bold text-crimson-700">04</span>
-            <h3 class="mt-2 font-display font-bold text-lg">Meta Ads &amp; Scaling</h3>
-            <p class="mt-2 text-xs text-obsidian-800/80 leading-relaxed">Targeted Instagram &amp; Facebook ad campaigns + SEO optimization to maximize footfall &amp; leads.</p>
-          </button>
-        </div>
       </div>
     </section>
 
-    <!-- 6. WALK THROUGH THE EXHIBITION (3D Perspective Showcase Tunnel — Video 00:19 - 00:23) -->
-    <section id="exhibition-section" class="obsidian-grid-bg py-24 px-4 relative overflow-hidden">
+    <!-- 6. CAMPAIGN EXHIBITION GALLERY -->
+    <section id="exhibition-section" class="bg-black py-20 sm:py-28 px-4 overflow-hidden border-b border-white/10">
       <div class="max-w-6xl mx-auto text-center reveal-up">
-        <span class="px-3 py-1 rounded-full bg-crimson-700/40 border border-gold-400/30 text-[10px] font-mono uppercase tracking-[0.25em] text-gold-300">
-          EXHIBITION
-        </span>
-        <h2 class="mt-3 font-display font-extrabold text-3xl sm:text-6xl text-white tracking-tight">
-          Walk through <span class="text-gold-300">the exhibition</span>
+        <span class="text-xs font-mono uppercase tracking-[0.25em] text-gold-300 font-bold">IMMERSIVE CLIENT GALLERY</span>
+        <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+          Walk Through The <span class="text-gold-300">Campaign Exhibition</span>
         </h2>
-        <p class="mt-2 text-xs sm:text-sm text-ivory-200/70">Use the depth slider or click any client showcase frame to inspect the campaign.</p>
 
-        <!-- 3D Tunnel Stage -->
-        <div class="mt-12 relative flex items-center justify-center gap-3 sm:gap-6 py-4">
+        <!-- Gallery Stage -->
+        <div class="mt-12 relative flex items-center justify-center gap-4 sm:gap-6 py-4">
           <!-- Left Flanking Cards -->
-          <div id="exhibition-left-wing" class="hidden md:flex flex-col gap-4 w-44 transition-transform duration-500">
-            <div onclick="openReelLightbox(0)" class="rounded-2xl overflow-hidden border border-gold-400/30 shadow-xl cursor-pointer group">
+          <div class="hidden md:flex flex-col gap-4 w-44">
+            <div onclick="openReelLightbox(0)" class="rounded-2xl overflow-hidden border border-white/15 hover:border-gold-400 shadow-xl cursor-pointer group">
               <img id="exhibit-img-left-1" alt="Aranya Cafe Bapatla" class="w-full h-44 object-cover group-hover:scale-105 transition-transform" />
             </div>
-            <div onclick="openReelLightbox(1)" class="rounded-2xl overflow-hidden border border-gold-400/30 shadow-xl cursor-pointer group">
+            <div onclick="openReelLightbox(1)" class="rounded-2xl overflow-hidden border border-white/15 hover:border-gold-400 shadow-xl cursor-pointer group">
               <img id="exhibit-img-left-2" alt="Swaraj Military Hotel" class="w-full h-44 object-cover group-hover:scale-105 transition-transform" />
             </div>
           </div>
 
           <!-- Center Hero Exhibition Screen -->
-          <div id="exhibition-center-stage" onclick="openReelLightbox(2)" class="w-full max-w-xl rounded-3xl overflow-hidden border-2 border-gold-400/60 shadow-[0_30px_90px_rgba(181,26,50,0.45)] cursor-pointer relative group transition-transform duration-500">
+          <div onclick="openReelLightbox(2)" class="w-full max-w-xl rounded-3xl overflow-hidden border-2 border-gold-400/60 shadow-2xl cursor-pointer relative group">
             <img id="exhibit-img-center" alt="Vasu Fashions Chirala Featured Exhibition" class="w-full h-72 sm:h-96 object-cover group-hover:scale-105 transition-transform duration-700" />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/20 to-transparent flex flex-col justify-end p-6 text-left">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent flex flex-col justify-end p-6 text-left">
               <span class="text-[10px] font-mono uppercase tracking-widest text-gold-300">FEATURED CLIENT CAMPAIGN • CHIRALA</span>
               <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white">VASU FASHIONS — ₹99 SAREES REEL</h3>
               <p class="text-xs text-ivory-200/80 mt-1">Click to launch full-screen 9:16 campaign reel player ↗</p>
@@ -676,123 +998,70 @@
           </div>
 
           <!-- Right Flanking Cards -->
-          <div id="exhibition-right-wing" class="hidden md:flex flex-col gap-4 w-44 transition-transform duration-500">
-            <div onclick="openReelLightbox(3)" class="rounded-2xl overflow-hidden border border-gold-400/30 shadow-xl cursor-pointer group">
+          <div class="hidden md:flex flex-col gap-4 w-44">
+            <div onclick="openReelLightbox(3)" class="rounded-2xl overflow-hidden border border-white/15 hover:border-gold-400 shadow-xl cursor-pointer group">
               <img id="exhibit-img-right-1" alt="Sri Vishnu Motors Yamaha" class="w-full h-44 object-cover group-hover:scale-105 transition-transform" />
             </div>
-            <div onclick="openReelLightbox(4)" class="rounded-2xl overflow-hidden border border-gold-400/30 shadow-xl cursor-pointer group">
+            <div onclick="openReelLightbox(4)" class="rounded-2xl overflow-hidden border border-white/15 hover:border-gold-400 shadow-xl cursor-pointer group">
               <img id="exhibit-img-right-2" alt="Veeraswamy Military Hotel" class="w-full h-44 object-cover group-hover:scale-105 transition-transform" />
             </div>
           </div>
         </div>
-
-        <!-- Interactive Depth Zoom Control -->
-        <div class="mt-6 max-w-md mx-auto flex items-center gap-3 bg-white/5 border border-white/10 rounded-full px-4 py-2">
-          <span class="text-[10px] font-mono text-gold-300 uppercase">Tunnel Zoom</span>
-          <input type="range" min="90" max="112" value="100" oninput="updateExhibitionZoom(this.value)" class="w-full accent-gold-400 cursor-pointer" />
-        </div>
       </div>
     </section>
 
-    <!-- 7. OUR FEATURES SECTION WITH CENTRAL PORTRAIT RING (Matches Video 00:24) -->
-    <section id="features-section" class="bg-obsidian-950 py-20 px-4 border-t border-white/10">
+    <!-- 7. ALL WORKS & CLIENT VIDEO REELS SHOWCASE (PLAIN FULL DARK BLACK) -->
+    <section id="works-section" class="bg-black text-ivory-50 py-20 sm:py-28 px-4">
       <div class="max-w-6xl mx-auto reveal-up">
-        <!-- Crowned Portrait Logo -->
-        <div class="flex justify-center mb-8">
-          <div class="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-zinc-600 via-gold-300 to-zinc-700 shadow-2xl">
-            <img src="assets/2.webp" onerror="handleBrandLogoError(this)" alt="Shanmuk Emblem" class="brand-logo-img w-full h-full rounded-full object-cover" />
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-[0.25em] text-gold-300 font-bold">PROVEN CLIENT PORTFOLIO</span>
+            <h2 class="mt-1 font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+              My Works &amp; <span class="text-gold-300">Client Reels</span>
+            </h2>
           </div>
+
+          <!-- Local .mp4 Video Relinker Button -->
+          <button onclick="document.getElementById('local-videos-input').click()" class="self-start md:self-auto px-4 py-2.5 rounded-full bg-neutral-950 hover:bg-crimson-700 text-gold-300 hover:text-white border border-gold-400/35 text-xs font-mono font-bold shadow-lg transition-colors cursor-pointer">
+            📁 Load Local Project Videos (.mp4)
+          </button>
         </div>
 
-        <div class="flex items-center gap-2 text-crimson-500 font-mono text-xs uppercase tracking-widest font-bold mb-2">
-          <span>■</span>
-          <span>Features</span>
-        </div>
-        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mb-10">Our Features</h2>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="rounded-2xl bg-obsidian-900 border border-white/10 hover:border-gold-400/50 p-6 transition-all">
-            <span class="w-10 h-10 rounded-xl bg-crimson-800/60 border border-gold-400/30 flex items-center justify-center text-gold-300 font-bold mb-4">9:16</span>
-            <h3 class="font-display font-bold text-lg text-white">High-Retention Reels</h3>
-            <p class="mt-2 text-xs text-ivory-200/75 leading-relaxed">Engineered for maximum watch-time, shares, and local saves with rhythmic cuts and Telugu/English captions.</p>
+        <!-- Featured 3-Card Coverflow Carousel -->
+        <div class="mb-14">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono uppercase tracking-widest text-ivory-200/70 font-bold">SPOTLIGHT CLIENT SHOWCASE</span>
+            <div class="flex items-center gap-2">
+              <button onclick="shiftCoverflow(-1)" aria-label="Previous Spotlight" class="w-9 h-9 rounded-full bg-neutral-950 hover:bg-crimson-700 text-white border border-white/15 font-bold transition-colors cursor-pointer">‹</button>
+              <button onclick="shiftCoverflow(1)" aria-label="Next Spotlight" class="w-9 h-9 rounded-full bg-neutral-950 hover:bg-crimson-700 text-white border border-white/15 font-bold transition-colors cursor-pointer">›</button>
+            </div>
           </div>
-          <div class="rounded-2xl bg-obsidian-900 border border-white/10 hover:border-gold-400/50 p-6 transition-all">
-            <span class="w-10 h-10 rounded-xl bg-crimson-800/60 border border-gold-400/30 flex items-center justify-center text-gold-300 font-bold mb-4">ADS</span>
-            <h3 class="font-display font-bold text-lg text-white">Meta Business Suite</h3>
-            <p class="mt-2 text-xs text-ivory-200/75 leading-relaxed">Precision geo-targeted Instagram &amp; Facebook ad campaigns converting local views into store visits.</p>
-          </div>
-          <div class="rounded-2xl bg-obsidian-900 border border-white/10 hover:border-gold-400/50 p-6 transition-all">
-            <span class="w-10 h-10 rounded-xl bg-crimson-800/60 border border-gold-400/30 flex items-center justify-center text-gold-300 font-bold mb-4">SEO</span>
-            <h3 class="font-display font-bold text-lg text-white">Search Visibility</h3>
-            <p class="mt-2 text-xs text-ivory-200/75 leading-relaxed">On-page SEO, Google Business optimization, and keyword-rich content strategy for organic discovery.</p>
-          </div>
-          <div class="rounded-2xl bg-obsidian-900 border border-white/10 hover:border-gold-400/50 p-6 transition-all">
-            <span class="w-10 h-10 rounded-xl bg-crimson-800/60 border border-gold-400/30 flex items-center justify-center text-gold-300 font-bold mb-4">VFX</span>
-            <h3 class="font-display font-bold text-lg text-white">3D Logos &amp; Motion</h3>
-            <p class="mt-2 text-xs text-ivory-200/75 leading-relaxed">Custom metallic-gold logo reveals, animated price callouts, and 3D store location maps.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. OUR WORKS — FEATURED 3-CARD COVERFLOW + ALL 10 VIDEO REELS GRID -->
-    <section id="works-section" class="blueprint-cream-bg text-obsidian-950 py-20 sm:py-28 px-4">
-      <div class="max-w-7xl mx-auto reveal-up">
-        <div class="text-center">
-          <h2 class="font-display font-extrabold text-4xl sm:text-6xl text-obsidian-950">
-            Our <span class="text-crimson-700">Works</span>
-          </h2>
-          <p class="mt-2 font-serif italic text-xl sm:text-2xl text-obsidian-800">
-            Previous Client Campaigns &amp; Viral Video Reels
-          </p>
-        </div>
-
-        <!-- Featured 3-Card 3D Coverflow Carousel (Matches Video 00:25 - 00:27) -->
-        <div class="mt-10 relative max-w-5xl mx-auto">
           <div id="featured-coverflow" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
             <!-- Populated dynamically by renderFeaturedCoverflow() -->
           </div>
-          <div class="mt-6 flex items-center justify-center gap-3">
-            <button onclick="shiftCoverflow(-1)" class="px-4 py-2 rounded-full bg-obsidian-950 text-white hover:bg-crimson-700 text-xs font-bold transition-colors cursor-pointer">
-              ‹ Previous Client
-            </button>
-            <button onclick="shiftCoverflow(1)" class="px-4 py-2 rounded-full bg-obsidian-950 text-white hover:bg-crimson-700 text-xs font-bold transition-colors cursor-pointer">
-              Next Client ›
-            </button>
-          </div>
         </div>
 
-        <!-- Filter Tabs + Local .mp4 Video Uploader -->
-        <div class="mt-16 pt-10 border-t border-obsidian-950/15 flex flex-col lg:flex-row items-center justify-between gap-4">
-          <div class="flex flex-wrap items-center justify-center gap-2">
-            <button onclick="setWorkFilter('all')" data-filter="all" class="work-filter-btn px-4 py-2 rounded-full bg-crimson-700 text-white text-xs font-bold shadow-md transition-all cursor-pointer">
-              All Works (10)
-            </button>
-            <button onclick="setWorkFilter('client')" data-filter="client" class="work-filter-btn px-4 py-2 rounded-full bg-white text-obsidian-950 hover:bg-crimson-700 hover:text-white text-xs font-bold border border-obsidian-950/10 transition-all cursor-pointer">
-              Previous Clients (7)
-            </button>
-            <button onclick="setWorkFilter('motion')" data-filter="motion" class="work-filter-btn px-4 py-2 rounded-full bg-white text-obsidian-950 hover:bg-crimson-700 hover:text-white text-xs font-bold border border-obsidian-950/10 transition-all cursor-pointer">
-              Brand Motion
-            </button>
-            <button onclick="setWorkFilter('viral')" data-filter="viral" class="work-filter-btn px-4 py-2 rounded-full bg-white text-obsidian-950 hover:bg-crimson-700 hover:text-white text-xs font-bold border border-obsidian-950/10 transition-all cursor-pointer">
-              Viral Comedy
-            </button>
-            <button onclick="setWorkFilter('ai')" data-filter="ai" class="work-filter-btn px-4 py-2 rounded-full bg-white text-obsidian-950 hover:bg-crimson-700 hover:text-white text-xs font-bold border border-obsidian-950/10 transition-all cursor-pointer">
-              AI Films
-            </button>
-          </div>
-
-          <!-- Load Local .mp4 Files Button -->
-          <div class="flex items-center gap-2">
-            <input type="file" id="local-videos-input" accept="video/*" multiple class="hidden" onchange="handleLocalVideoFiles(event)" />
-            <button onclick="document.getElementById('local-videos-input').click()" class="px-5 py-2.5 rounded-full bg-obsidian-950 hover:bg-crimson-700 text-gold-300 hover:text-white text-xs font-mono font-bold shadow-lg border border-gold-400/40 transition-all cursor-pointer">
-              📁 Load Local Project Videos (.mp4)
-            </button>
-          </div>
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-2 mb-8">
+          <button onclick="setWorkFilter('all')" data-filter="all" class="work-filter-btn px-4 py-2 rounded-full bg-crimson-700 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer">
+            All Works (10)
+          </button>
+          <button onclick="setWorkFilter('client')" data-filter="client" class="work-filter-btn px-4 py-2 rounded-full bg-neutral-950 text-ivory-100 hover:bg-crimson-700 hover:text-white text-xs font-bold border border-white/15 transition-colors cursor-pointer">
+            Previous Clients (7)
+          </button>
+          <button onclick="setWorkFilter('motion')" data-filter="motion" class="work-filter-btn px-4 py-2 rounded-full bg-neutral-950 text-ivory-100 hover:bg-crimson-700 hover:text-white text-xs font-bold border border-white/15 transition-colors cursor-pointer">
+            Brand Motion
+          </button>
+          <button onclick="setWorkFilter('viral')" data-filter="viral" class="work-filter-btn px-4 py-2 rounded-full bg-neutral-950 text-ivory-100 hover:bg-crimson-700 hover:text-white text-xs font-bold border border-white/15 transition-colors cursor-pointer">
+            Viral Series
+          </button>
+          <button onclick="setWorkFilter('ai')" data-filter="ai" class="work-filter-btn px-4 py-2 rounded-full bg-neutral-950 text-ivory-100 hover:bg-crimson-700 hover:text-white text-xs font-bold border border-white/15 transition-colors cursor-pointer">
+            AI Sci-Fi Films
+          </button>
         </div>
 
-        <!-- Complete Works Grid -->
-        <div id="all-works-grid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Complete 10-Project Works Grid -->
+        <div id="all-works-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           <!-- Populated dynamically by renderAllWorksGrid() -->
         </div>
       </div>
@@ -801,72 +1070,66 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 2: PACKAGES COLLECTION & CUSTOM PACKAGE BUILDER (Video 00:38)    -->
+  <!-- VIEW 2: PACKAGES COLLECTION & CUSTOM CAMPAIGN BUILDER                 -->
   <!-- ===================================================================== -->
-  <section id="view-packages" class="view-container hidden pt-24">
-    <!-- Packages Hero -->
-    <div id="packages-top" class="hero-crimson-bg py-20 px-4 text-center relative overflow-hidden">
+  <section id="view-packages" class="view-container hidden pt-28 pb-20 bg-black">
+    <!-- Header Banner -->
+    <div id="packages-top" class="bg-black py-16 px-4 text-center border-b border-white/10">
       <div class="max-w-4xl mx-auto">
-        <span class="text-xs font-mono uppercase tracking-[0.28em] text-gold-300 font-bold">OUR PACKAGES COLLECTION</span>
-        <h1 class="mt-3 font-display font-extrabold text-4xl sm:text-6xl text-white leading-tight">
-          Every Brand Story <span class="text-gold-300">Deserves Its Own Frame.</span>
+        <span class="text-xs font-mono uppercase tracking-[0.25em] text-gold-300 font-bold">EXECUTIVE GROWTH RETAINERS</span>
+        <h1 class="mt-2 font-display font-extrabold text-3xl sm:text-6xl text-white tracking-tight">
+          Every Brand Story <span class="text-gold-300">Deserves Scale.</span>
         </h1>
-        <p class="mt-4 text-sm sm:text-base text-ivory-200/85 max-w-2xl mx-auto">
-          Discover thoughtfully curated digital marketing &amp; 9:16 video reel packages designed to capture footfall, leads, and viral reach.
+        <p class="mt-3 text-xs sm:text-sm text-ivory-200/80 max-w-2xl mx-auto">
+          Choose a structured monthly digital marketing retainer or build a customized 9:16 reel &amp; Meta Ads package tailored to your business goals.
         </p>
-        <p class="mt-3 text-xs font-mono text-gold-300">
-          Direct Booking &amp; Custom Quotes: <a href="tel:+918639199450" class="underline font-bold">+91 8639199450</a>
-        </p>
+        <div class="mt-6 flex flex-wrap justify-center gap-2">
+          <button onclick="scrollToSection('pkg-starter')" class="px-4 py-2 rounded-full bg-neutral-950 border border-white/15 hover:bg-gold-400 hover:text-black text-xs font-bold transition-colors cursor-pointer">Starter Growth</button>
+          <button onclick="scrollToSection('pkg-social')" class="px-4 py-2 rounded-full bg-neutral-950 border border-white/15 hover:bg-gold-400 hover:text-black text-xs font-bold transition-colors cursor-pointer">Social Pro</button>
+          <button onclick="scrollToSection('pkg-scale')" class="px-4 py-2 rounded-full bg-neutral-950 border border-white/15 hover:bg-gold-400 hover:text-black text-xs font-bold transition-colors cursor-pointer">Scale 360</button>
+          <button onclick="scrollToSection('pkg-enterprise')" class="px-4 py-2 rounded-full bg-neutral-950 border border-white/15 hover:bg-gold-400 hover:text-black text-xs font-bold transition-colors cursor-pointer">Enterprise</button>
+          <button onclick="scrollToSection('custom-package-builder')" class="px-4 py-2 rounded-full bg-crimson-700 text-white border border-gold-400/50 text-xs font-bold cursor-pointer">✦ Custom Builder</button>
+        </div>
       </div>
     </div>
 
-    <!-- Sticky Package Jump Bar -->
-    <div class="sticky top-20 z-30 bg-obsidian-950/90 backdrop-blur-xl border-y border-gold-400/25 py-3 px-4">
-      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs font-semibold">
-        <button onclick="scrollToSection('pkg-starter')" class="px-3.5 py-1.5 rounded-full hover:bg-crimson-700 text-ivory-100 transition-colors cursor-pointer">Starter Growth</button>
-        <button onclick="scrollToSection('pkg-social')" class="px-3.5 py-1.5 rounded-full hover:bg-crimson-700 text-ivory-100 transition-colors cursor-pointer">Social Pro</button>
-        <button onclick="scrollToSection('pkg-scale')" class="px-3.5 py-1.5 rounded-full hover:bg-crimson-700 text-ivory-100 transition-colors cursor-pointer">Scale 360</button>
-        <button onclick="scrollToSection('pkg-enterprise')" class="px-3.5 py-1.5 rounded-full hover:bg-crimson-700 text-ivory-100 transition-colors cursor-pointer">Enterprise</button>
-        <button onclick="scrollToSection('custom-builder')" class="px-4 py-1.5 rounded-full bg-crimson-700 text-gold-200 border border-gold-400/40 cursor-pointer">✦ Customized Package</button>
-      </div>
-    </div>
-
-    <!-- Alternating Package Cards -->
-    <div id="packages-list-container" class="obsidian-grid-bg py-16 px-4 space-y-16">
+    <!-- Structured Packages List -->
+    <div id="packages-list-container" class="bg-black py-16 px-4 space-y-10 border-b border-white/10">
       <!-- Populated dynamically by renderPackagesList() -->
     </div>
 
-    <!-- CUSTOMIZE YOUR PACKAGE INTERACTIVE BUILDER (Matches Video 01:54 - 02:12) -->
-    <div id="custom-builder" class="blueprint-cream-bg text-obsidian-950 py-20 px-4 border-t-2 border-gold-400/40">
+    <!-- Interactive Custom Campaign Builder -->
+    <div id="custom-package-builder" class="bg-black text-ivory-50 py-20 px-4">
       <div class="max-w-6xl mx-auto">
-        <div class="text-center">
-          <span class="text-xs font-mono uppercase tracking-[0.25em] text-crimson-700 font-bold">DESIGNED BY YOU • EXECUTED BY SHANMUK</span>
-          <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-5xl text-obsidian-950">CUSTOMIZE YOUR PACKAGE</h2>
-          <p class="mt-2 text-sm text-obsidian-800/80">Choose the digital marketing &amp; video reel services you need and build your personalized campaign.</p>
+        <div class="text-center mb-10">
+          <span class="text-xs font-mono uppercase tracking-[0.25em] text-gold-300 font-bold">DESIGNED BY YOU • EXECUTED BY SHANMUK</span>
+          <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">Customize Your Campaign</h2>
         </div>
 
-        <!-- 5 Category Selector Cards -->
-        <div id="custom-category-cards" class="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+        <!-- 5 Category Cards -->
+        <div id="custom-category-cards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
           <!-- Populated dynamically by renderCustomBuilder() -->
         </div>
 
-        <!-- Split Service Checklist + Live Quote Summary -->
-        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div class="lg:col-span-7 rounded-3xl bg-white p-6 shadow-xl border border-obsidian-950/10">
-            <h3 id="custom-category-heading" class="font-display font-bold text-xl text-obsidian-950 mb-4">01 • 9:16 REELS &amp; VIDEO PRODUCTION</h3>
+        <!-- Deliverables + Live Summary Panel -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 rounded-3xl bg-neutral-950 p-6 border border-white/10 shadow-xl">
+            <h3 id="custom-category-heading" class="font-display font-extrabold text-lg text-gold-300 mb-4">01 • 9:16 REELS &amp; VIDEO</h3>
             <div id="custom-services-list" class="space-y-3">
               <!-- Populated dynamically -->
             </div>
           </div>
 
-          <div class="lg:col-span-5 rounded-3xl bg-white p-6 shadow-xl border-2 border-crimson-700/25 sticky top-36">
-            <span class="text-[11px] font-mono uppercase tracking-widest text-crimson-700 font-bold">YOUR CUSTOMIZED PACKAGE</span>
-            <h4 id="custom-selected-count" class="mt-1 font-display font-extrabold text-2xl text-obsidian-950">0 services selected</h4>
-            <div id="custom-selected-pills" class="mt-4 min-h-[84px] rounded-2xl bg-ivory-100 p-3 flex flex-wrap gap-2 items-start">
-              <span class="text-xs text-obsidian-800/60">Click "+ Add" on any service to start building your custom retainer...</span>
+          <div class="lg:col-span-5 rounded-3xl bg-neutral-950 p-6 border border-gold-400/40 shadow-xl sticky top-24">
+            <span class="text-[10px] font-mono uppercase tracking-widest text-gold-300 font-bold">YOUR CUSTOM RETAINER</span>
+            <h3 class="font-display font-extrabold text-2xl text-white mt-1">Selected Deliverables</h3>
+            <p id="custom-selected-count" class="text-xs font-mono text-ivory-200/75 mt-1">0 services selected</p>
+
+            <div id="custom-selected-pills" class="mt-4 flex flex-wrap gap-2 min-h-[72px] p-3 rounded-2xl bg-black border border-white/10">
+              <!-- Populated dynamically -->
             </div>
-            <p class="mt-4 text-xs text-obsidian-800/75">Personalized quotation from Shanmuk Murugula based on your selected deliverables.</p>
-            <button onclick="enquireCustomPackage()" class="mt-5 w-full py-3.5 rounded-full bg-crimson-700 hover:bg-crimson-800 text-white font-semibold text-xs sm:text-sm shadow-lg transition-all cursor-pointer">
+
+            <button onclick="enquireCustomPackage()" class="mt-6 w-full py-3.5 rounded-xl bg-crimson-700 hover:bg-crimson-600 text-white font-semibold text-sm border border-gold-400/40 shadow-lg transition-all cursor-pointer">
               Enquire My Custom Package ↗
             </button>
           </div>
@@ -876,102 +1139,152 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 3: CONTACT US / RED STUDIO POSTBOX / 12-ITEM ARCHIVE (02:41)     -->
+  <!-- VIEW 3: CONTACT US / CUTOUT PORTRAIT / 3D POSTBOX / 12-ITEM MASONRY   -->
   <!-- ===================================================================== -->
-  <section id="view-contact" class="view-container hidden pt-24">
-
-    <!-- 1. LET'S CONNECT SPLIT FORM -->
-    <div class="blueprint-cream-bg text-obsidian-950 py-16 sm:py-24 px-4">
+  <section id="view-contact" class="view-container hidden pt-28 bg-black">
+    <!-- 1. Let's Connect Split Form -->
+    <div id="contact-connect-anchor" class="bg-black text-ivory-50 py-16 sm:py-24 px-4 border-b border-white/10">
       <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <!-- Left Visual Card -->
-        <div class="lg:col-span-5 flex flex-col items-center text-center">
-          <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-3xl p-2 bg-gradient-to-tr from-crimson-800 via-gold-400 to-obsidian-950 shadow-2xl">
-            <img src="assets/2.webp" onerror="handleBrandLogoError(this)" alt="Shanmuk Murugula" class="brand-logo-img w-full h-full rounded-2xl object-cover" />
-          </div>
-          <div class="mt-5 rounded-2xl bg-white/90 px-5 py-3 border border-obsidian-950/10 shadow-md">
-            <p class="font-display font-bold text-base text-obsidian-950">MURUGULA SHANMUK</p>
-            <p class="text-xs font-mono text-crimson-700 font-bold">+91 8639199450 • shanmukmurugula@gmail.com</p>
-            <p class="text-[11px] text-obsidian-800/75 mt-1">D.NO: 179, Konejeti Chenethapuri, Chirala, Bapatla, AP - 523187</p>
+        <!-- Left Executive Contact Card + Studio Cutout Portrait -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="rounded-3xl bg-neutral-950 text-ivory-50 p-7 border border-gold-400/40 shadow-2xl">
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <div class="w-20 h-20 rounded-full p-1 bg-gradient-to-tr from-gold-600 to-gold-200 shadow-lg shrink-0">
+                <img src="file_00000000383c81f59cea6d7333c17d9f.png" onerror="handleBrandLogoError(this)" alt="Shanmuk Murugula" class="brand-logo-img w-full h-full rounded-full object-cover" />
+              </div>
+
+              <!-- Original Cutout Portrait Inside Contact Section -->
+              <div class="flex items-center gap-3 px-3 py-2 rounded-2xl bg-black border border-gold-400/35">
+                <img
+                  src="Confident Photographer Character Cutout_2.png"
+                  onerror="handleExecutiveCutoutError(this)"
+                  alt="Shanmuk Murugula Cutout"
+                  class="contact-cutout-img w-14 h-20 object-contain"
+                />
+                <div class="text-left">
+                  <span class="block text-[9px] font-mono uppercase tracking-wider text-gold-300">STUDIO CUTOUT</span>
+                  <button type="button" onclick="document.getElementById('original-photo-file-input').click()" class="mt-1 px-2 py-0.5 rounded bg-white/10 hover:bg-gold-400 hover:text-black text-[10px] font-mono font-bold text-ivory-100 transition-colors cursor-pointer">
+                    Swap Photo
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <span class="text-[10px] font-mono uppercase tracking-widest text-gold-300">DIRECT EXECUTIVE LINE</span>
+            <h2 class="mt-1 font-display font-extrabold text-2xl text-white">Shanmuk Murugula</h2>
+            <p class="text-xs font-serif italic text-gold-300">Digital Marketing Executive &amp; Content Strategist</p>
+
+            <div class="mt-6 space-y-3 text-xs sm:text-sm">
+              <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-black border border-white/10">
+                <a href="tel:+918639199450" class="flex items-center gap-3 hover:text-gold-300 transition-colors">
+                  <span class="text-gold-300 font-bold">📞</span>
+                  <span class="font-mono font-bold">+91 8639199450</span>
+                </a>
+                <button type="button" onclick="copyToClipboard('+91 8639199450', 'Phone Number', this)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-gold-400 hover:text-black text-[10px] font-mono font-bold text-gold-200 transition-colors cursor-pointer">
+                  Copy
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-black border border-white/10">
+                <a href="mailto:shanmukmurugula@gmail.com" class="flex items-center gap-3 hover:text-gold-300 transition-colors truncate">
+                  <span class="text-gold-300 font-bold">✉️</span>
+                  <span class="truncate">shanmukmurugula@gmail.com</span>
+                </a>
+                <button type="button" onclick="copyToClipboard('shanmukmurugula@gmail.com', 'Email Address', this)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-gold-400 hover:text-black text-[10px] font-mono font-bold text-gold-200 transition-colors cursor-pointer shrink-0">
+                  Copy
+                </button>
+              </div>
+              <div class="flex items-start gap-3 p-3 rounded-xl bg-black border border-white/10">
+                <span class="text-gold-300 font-bold">📍</span>
+                <span class="text-ivory-200/80">D.NO: 179, Konejeti Chenethapuri, Chirala, Bapatla, AP - 523187</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Right Underline Enquiry Form -->
-        <div class="lg:col-span-7 bg-white/85 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-xl border border-obsidian-950/10">
-          <h1 class="font-display font-extrabold text-4xl sm:text-5xl text-obsidian-950">Let’s Connect</h1>
-          <p class="mt-2 text-xs sm:text-sm text-obsidian-800/75">Ready to launch your next viral 9:16 reel or Meta Ads campaign? Send an enquiry directly.</p>
+        <!-- Right Strategy Enquiry Form -->
+        <div class="lg:col-span-7">
+          <span class="text-xs font-mono uppercase tracking-[0.25em] text-gold-300 font-bold">START YOUR NEXT CAMPAIGN</span>
+          <h1 class="mt-1 font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">Let’s Connect</h1>
+          <p class="mt-2 text-xs sm:text-sm text-ivory-200/75">Share your business goals and I will respond with a tailored 9:16 reel &amp; paid growth roadmap.</p>
 
-          <form onsubmit="handleContactFormSubmit(event)" class="mt-8 space-y-5">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-obsidian-900 mb-1">Full Name *</label>
-                <input type="text" required placeholder="Your full name" class="w-full bg-transparent border-b-2 border-obsidian-950/20 focus:border-crimson-700 py-2 text-sm focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-obsidian-900 mb-1">Phone Number *</label>
-                <input type="tel" required placeholder="+91 86391 99450" class="w-full bg-transparent border-b-2 border-obsidian-950/20 focus:border-crimson-700 py-2 text-sm focus:outline-none" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-obsidian-900 mb-1">Email Address</label>
-                <input type="email" placeholder="you@brand.com" class="w-full bg-transparent border-b-2 border-obsidian-950/20 focus:border-crimson-700 py-2 text-sm focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-obsidian-900 mb-1">Preferred Package</label>
-                <select class="w-full bg-transparent border-b-2 border-obsidian-950/20 focus:border-crimson-700 py-2 text-sm focus:outline-none">
-                  <option>Starter Growth Package</option>
-                  <option>Social Pro Package</option>
-                  <option>Scale 360 Package</option>
-                  <option>Enterprise Retainer</option>
-                  <option>Customized Campaign</option>
-                </select>
-              </div>
-            </div>
-
+          <form onsubmit="handleContactFormSubmit(event)" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-obsidian-900 mb-1">Your Message *</label>
-              <textarea rows="3" required placeholder="Tell us about your business, offer promo, or social media growth goals..." class="w-full bg-transparent border-b-2 border-obsidian-950/20 focus:border-crimson-700 py-2 text-sm focus:outline-none"></textarea>
+              <label class="block text-xs font-bold uppercase tracking-wider text-ivory-200/80 mb-1">Full Name *</label>
+              <input type="text" required placeholder="Your full name" class="w-full px-4 py-3 rounded-xl bg-neutral-950 border border-white/15 text-sm text-white focus:outline-none focus:border-gold-400" />
             </div>
-
-            <button type="submit" class="px-8 py-3.5 rounded-full bg-crimson-700 hover:bg-crimson-800 text-white font-semibold text-xs sm:text-sm shadow-lg transition-all cursor-pointer">
-              Send Enquiry ↗
-            </button>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-ivory-200/80 mb-1">Phone Number *</label>
+              <input type="tel" required placeholder="+91 86391 99450" class="w-full px-4 py-3 rounded-xl bg-neutral-950 border border-white/15 text-sm text-white focus:outline-none focus:border-gold-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-ivory-200/80 mb-1">Email Address *</label>
+              <input type="email" required placeholder="you@brand.com" class="w-full px-4 py-3 rounded-xl bg-neutral-950 border border-white/15 text-sm text-white focus:outline-none focus:border-gold-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-ivory-200/80 mb-1">Campaign Focus</label>
+              <select class="w-full px-4 py-3 rounded-xl bg-neutral-950 border border-white/15 text-sm text-white focus:outline-none focus:border-gold-400">
+                <option>9:16 Promotional Video Reels</option>
+                <option>Meta &amp; Instagram Paid Ads</option>
+                <option>Local SEO &amp; Google Business Ranking</option>
+                <option>3D Metallic Logo Reveal &amp; Motion</option>
+                <option>Full Monthly Growth Retainer</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold uppercase tracking-wider text-ivory-200/80 mb-1">Project Brief</label>
+              <textarea rows="3" placeholder="Tell Shanmuk about your business, offer, or upcoming launch..." class="w-full px-4 py-3 rounded-xl bg-neutral-950 border border-white/15 text-sm text-white focus:outline-none focus:border-gold-400"></textarea>
+            </div>
+            <div class="sm:col-span-2">
+              <button type="submit" class="px-8 py-3.5 rounded-full bg-crimson-700 hover:bg-crimson-600 text-white font-semibold text-sm border border-gold-400/40 shadow-lg transition-all cursor-pointer">
+                Send Campaign Enquiry ↗
+              </button>
+            </div>
           </form>
         </div>
       </div>
     </div>
 
-    <!-- 2. WE'RE LISTENING — TILTED POSTCARD + 3D RED STUDIO POSTBOX (Video 02:46) -->
-    <div class="obsidian-grid-bg py-20 px-4 border-t border-white/10">
+    <!-- 2. We're Listening Postcard + Glossy Red Studio Postbox -->
+    <div class="bg-black py-20 px-4 border-b border-white/10">
       <div class="max-w-6xl mx-auto">
-        <span class="text-xs font-mono uppercase tracking-[0.25em] text-gold-300 font-bold">SHANMUK MURUGULA STUDIO</span>
-        <h2 class="mt-2 font-display font-extrabold text-4xl sm:text-5xl text-white">We’re Listening.</h2>
-        <p class="mt-1 text-xs sm:text-sm text-ivory-200/75">Your feedback &amp; campaign ideas help us craft unforgettable brand stories.</p>
+        <div class="mb-10">
+          <span class="text-xs font-mono uppercase tracking-[0.25em] text-gold-300 font-bold">SHANMUK DIGITAL STUDIO</span>
+          <h2 class="mt-1 font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">We’re Listening.</h2>
+          <p class="mt-1 text-xs sm:text-sm text-ivory-200/75">Drop a direct note or collaboration idea straight into the studio postbox.</p>
+        </div>
 
-        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <!-- Left Tilted Burgundy Postcard -->
-          <form onsubmit="handleFeedbackPostcardSubmit(event)" class="lg:col-span-7 tilted-postcard rounded-3xl bg-crimson-800 border-2 border-gold-400/40 p-6 sm:p-8 shadow-2xl">
-            <div class="flex items-center justify-between mb-5">
-              <h3 class="font-serif italic font-bold text-2xl sm:text-3xl text-ivory-50">Dear Shanmuk,</h3>
-              <span class="px-3 py-1 rounded-md border border-gold-400/50 text-[10px] font-mono text-gold-300">STAMP • AP-523187</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <input type="text" required placeholder="Your name" class="w-full rounded-xl bg-obsidian-950/60 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-ivory-200/45 focus:outline-none focus:border-gold-400" />
-              <input type="email" required placeholder="Your email address" class="w-full rounded-xl bg-obsidian-950/60 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-ivory-200/45 focus:outline-none focus:border-gold-400" />
-            </div>
-            <textarea rows="3" required placeholder="Write your feedback or project note..." class="mt-4 w-full rounded-xl bg-obsidian-950/60 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-ivory-200/45 focus:outline-none focus:border-gold-400"></textarea>
-            <button type="submit" class="mt-5 px-7 py-3 rounded-full bg-crimson-600 hover:bg-gold-400 hover:text-obsidian-950 text-white font-semibold text-xs sm:text-sm border border-gold-400/40 transition-all cursor-pointer">
-              Send Message →
-            </button>
-          </form>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Left Postcard Form -->
+          <div class="lg:col-span-7">
+            <form onsubmit="handleFeedbackPostcardSubmit(event)" class="rounded-3xl bg-neutral-950 border border-gold-400/35 p-6 sm:p-8 shadow-2xl space-y-4">
+              <h3 class="font-serif italic text-2xl text-gold-300">Dear Shanmuk Studio,</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-[11px] font-mono uppercase text-ivory-200/70 mb-1">Your Name</label>
+                  <input type="text" required placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white focus:outline-none focus:border-gold-400" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-mono uppercase text-ivory-200/70 mb-1">Your Email</label>
+                  <input type="email" required placeholder="Your email address" class="w-full px-4 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white focus:outline-none focus:border-gold-400" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-mono uppercase text-ivory-200/70 mb-1">Message</label>
+                <textarea rows="3" required placeholder="Share your collaboration idea or feedback..." class="w-full px-4 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white focus:outline-none focus:border-gold-400"></textarea>
+              </div>
+              <button type="submit" class="px-6 py-3 rounded-xl bg-crimson-700 hover:bg-crimson-600 text-white font-semibold text-xs border border-gold-400/40 shadow-lg transition-all cursor-pointer">
+                Dispatch Postcard →
+              </button>
+            </form>
+          </div>
 
-          <!-- Right 3D Glossy Red Studio Postbox -->
+          <!-- Right Glossy Red Studio Postbox -->
           <div class="lg:col-span-5 flex justify-center">
-            <div class="w-64 sm:w-72 rounded-t-full rounded-b-3xl bg-gradient-to-b from-crimson-600 via-crimson-700 to-crimson-950 border-4 border-gold-400/50 p-6 shadow-[0_30px_70px_rgba(181,26,50,0.5)] text-center relative">
-              <div class="w-36 h-3.5 mx-auto rounded-full bg-obsidian-950 border border-gold-400/60 shadow-inner mb-6"></div>
+            <div class="tilt-card w-64 sm:w-72 rounded-t-full rounded-b-3xl bg-gradient-to-b from-crimson-600 via-crimson-700 to-crimson-950 border-2 border-gold-400/50 p-6 shadow-2xl text-center relative overflow-hidden">
+              <div class="tilt-glare"></div>
+              <div class="w-36 h-3.5 mx-auto rounded-full bg-black border border-gold-400/60 shadow-inner mb-6"></div>
               <div class="w-20 h-20 mx-auto rounded-full p-1 bg-gradient-to-tr from-gold-600 to-gold-200 shadow-lg mb-4">
-                <img src="assets/2.webp" onerror="handleBrandLogoError(this)" alt="Studio Postbox Crest" class="brand-logo-img w-full h-full rounded-full object-cover" />
+                <img src="file_00000000383c81f59cea6d7333c17d9f.png" onerror="handleBrandLogoError(this)" alt="Studio Postbox Crest" class="brand-logo-img w-full h-full rounded-full object-cover" />
               </div>
               <p class="font-display font-extrabold text-xl text-white tracking-wide">SHANMUK</p>
               <p class="text-[11px] font-mono tracking-[0.3em] text-gold-300 uppercase">DIGITAL STUDIO</p>
@@ -984,15 +1297,15 @@
       </div>
     </div>
 
-    <!-- 3. 12-ITEM STAGGERED MASONRY ARCHIVE (Matches Video 02:51 - 03:07) -->
-    <div class="blueprint-cream-bg text-obsidian-950 py-20 px-4">
+    <!-- 3. 12-ITEM STAGGERED MASONRY ARCHIVE -->
+    <div class="bg-black text-ivory-50 py-20 px-4">
       <div class="max-w-6xl mx-auto">
         <div class="text-center mb-12">
-          <span class="text-xs font-mono uppercase tracking-[0.25em] text-crimson-700 font-bold">THE ART OF BRAND STORYTELLING</span>
-          <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-5xl text-obsidian-950">
-            Some Campaigns Pass. <span class="text-crimson-700">Some Stay Forever.</span>
+          <span class="text-xs font-mono uppercase tracking-[0.25em] text-gold-300 font-bold">THE ART OF BRAND STORYTELLING</span>
+          <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+            Some Campaigns Pass. <span class="text-gold-300">Some Stay Forever.</span>
           </h2>
-          <p class="mt-2 text-xs sm:text-sm text-obsidian-800/80">Every reel holds a hook. Every frame drives growth. Click any card to inspect.</p>
+          <p class="mt-2 text-xs sm:text-sm text-ivory-200/75">Every reel holds a hook. Every frame drives growth. Click any card to inspect.</p>
         </div>
 
         <div id="masonry-12-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -1006,33 +1319,31 @@
   <!-- ===================================================================== -->
   <!-- SIGNATURE FOOTER WITH INTERACTIVE 8-BLADE CAMERA IRIS SHUTTER         -->
   <!-- ===================================================================== -->
-  <footer class="bg-obsidian-950 text-ivory-50 border-t border-gold-400/25 pt-16 pb-10 px-4 relative overflow-hidden">
+  <footer class="bg-black text-ivory-50 border-t border-white/10 pt-16 pb-10 px-4 relative overflow-hidden">
     <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 items-center">
 
       <!-- Left Quick Links -->
       <div class="space-y-2.5 text-center md:text-left">
         <p class="text-xs font-mono uppercase tracking-widest text-gold-300 font-bold mb-3">Quick Links</p>
         <button onclick="switchView('home'); scrollToSection('hero-section')" class="block mx-auto md:mx-0 text-sm text-ivory-200/80 hover:text-gold-300 transition-colors cursor-pointer">Home</button>
-        <button onclick="switchView('home'); scrollToSection('about-section')" class="block mx-auto md:mx-0 text-sm text-ivory-200/80 hover:text-gold-300 transition-colors cursor-pointer">About Shanmuk</button>
-        <button onclick="switchView('home'); scrollToSection('services-section')" class="block mx-auto md:mx-0 text-sm text-ivory-200/80 hover:text-gold-300 transition-colors cursor-pointer">Our Services</button>
+        <button onclick="switchView('home'); scrollToSection('about-section')" class="block mx-auto md:mx-0 text-sm text-ivory-200/80 hover:text-gold-300 transition-colors cursor-pointer">Executive Profile</button>
+        <button onclick="switchView('home'); scrollToSection('services-section')" class="block mx-auto md:mx-0 text-sm text-ivory-200/80 hover:text-gold-300 transition-colors cursor-pointer">Growth Services</button>
         <button onclick="switchView('home'); scrollToSection('works-section')" class="block mx-auto md:mx-0 text-sm text-ivory-200/80 hover:text-gold-300 transition-colors cursor-pointer">Client Works &amp; Reels</button>
-        <button onclick="switchView('packages')" class="block mx-auto md:mx-0 text-sm text-ivory-200/80 hover:text-gold-300 transition-colors cursor-pointer">Packages &amp; Pricing</button>
+        <button onclick="switchView('packages')" class="block mx-auto md:mx-0 text-sm text-ivory-200/80 hover:text-gold-300 transition-colors cursor-pointer">Retainer Packages</button>
         <button onclick="switchView('contact')" class="block mx-auto md:mx-0 text-sm text-ivory-200/80 hover:text-gold-300 transition-colors cursor-pointer">Contact Us</button>
       </div>
 
-      <!-- Center Interactive Camera Iris Shutter (Matches Video 00:56 & 02:13) -->
+      <!-- Center Interactive Camera Iris Shutter -->
       <div class="flex flex-col items-center text-center">
         <span class="text-[10px] font-mono uppercase tracking-[0.25em] text-gold-300">READY FOR YOUR NEXT CAMPAIGN?</span>
         <h3 class="mt-1 font-display font-extrabold text-2xl sm:text-3xl text-white">LET’S SCALE IT.</h3>
 
-        <button id="footer-iris-btn" onmouseenter="setFooterIris(true)" onmouseleave="setFooterIris(false)" onclick="toggleFooterIris()" aria-label="Open Lens Shutter" class="mt-5 relative w-36 h-36 rounded-full p-1.5 bg-gradient-to-tr from-gold-600 via-gold-300 to-zinc-400 shadow-[0_0_40px_rgba(212,175,55,0.35)] cursor-pointer group">
-          <div class="relative w-full h-full rounded-full overflow-hidden bg-obsidian-950 flex items-center justify-center">
-            <!-- Underlying Brand Portrait Logo -->
-            <img src="assets/2.webp" onerror="handleBrandLogoError(this)" alt="Shanmuk Iris Portrait" class="brand-logo-img w-full h-full object-cover" />
-            <!-- 8-Blade Metallic Aperture Overlay -->
+        <button id="footer-iris-btn" onmouseenter="setFooterIris(true)" onmouseleave="setFooterIris(false)" onclick="toggleFooterIris()" aria-label="Open Lens Shutter" class="mt-5 relative w-36 h-36 rounded-full p-1.5 bg-gradient-to-tr from-gold-600 via-gold-300 to-zinc-400 shadow-[0_0_40px_rgba(212,175,55,0.3)] cursor-pointer group">
+          <div class="relative w-full h-full rounded-full overflow-hidden bg-black flex items-center justify-center">
+            <img src="file_00000000383c81f59cea6d7333c17d9f.png" onerror="handleBrandLogoError(this)" alt="Shanmuk Iris Portrait" class="brand-logo-img w-full h-full object-cover" />
             <svg viewBox="0 0 200 200" class="iris-blade absolute inset-0 w-full h-full">
-              <circle cx="100" cy="100" r="98" fill="#140d0f" stroke="#d4af37" stroke-width="3" />
-              <g stroke="#d4af37" stroke-opacity="0.55" stroke-width="2" fill="#1e1316">
+              <circle cx="100" cy="100" r="98" fill="#09090b" stroke="#d4af37" stroke-width="3" />
+              <g stroke="#d4af37" stroke-opacity="0.55" stroke-width="2" fill="#141417">
                 <polygon points="100,10 155,45 118,88" />
                 <polygon points="190,100 155,155 112,118" />
                 <polygon points="100,190 45,155 82,112" />
@@ -1051,7 +1362,7 @@
         <p class="text-xs font-mono uppercase tracking-widest text-gold-300 font-bold mb-3">Direct Contact</p>
         <a href="tel:+918639199450" class="block text-base font-mono font-bold text-white hover:text-gold-300 transition-colors">+91 8639199450</a>
         <a href="mailto:shanmukmurugula@gmail.com" class="block text-sm text-ivory-200/80 hover:text-gold-300 transition-colors">shanmukmurugula@gmail.com</a>
-        <p class="text-xs text-ivory-200/65">Instagram: <a href="https://instagram.com/shanmukmurugula" target="_blank" rel="noopener" class="text-gold-300 font-mono hover:text-gold-400 transition-colors">@shanmukmurugula</a></p>
+        <p class="text-xs text-ivory-200/65">Instagram: <span class="text-gold-300 font-mono">@shannU_edits</span></p>
         <p class="text-xs text-ivory-200/60 leading-relaxed">D.NO: 179, Konejeti Chenethapuri,<br />Chirala, Bapatla, AP - 523187</p>
       </div>
     </div>
@@ -1065,7 +1376,7 @@
   <!-- ===================================================================== -->
   <!-- MODAL 1: 9:16 FULL-SCREEN VIDEO REEL LIGHTBOX PLAYER                  -->
   <!-- ===================================================================== -->
-  <div id="reel-lightbox-modal" class="hidden fixed inset-0 z-50 bg-obsidian-950/95 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6">
+  <div id="reel-lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6">
     <!-- Top Header -->
     <div class="max-w-3xl w-full mx-auto flex items-center justify-between">
       <div class="flex items-center gap-3">
@@ -1082,17 +1393,17 @@
     <!-- Center 9:16 Vertical Stage -->
     <div class="my-auto flex flex-col md:flex-row items-center justify-center gap-6 max-w-4xl w-full mx-auto py-3">
       <!-- 9:16 Phone Frame -->
-      <div class="relative w-[270px] sm:w-[310px] aspect-[9/16] rounded-3xl overflow-hidden bg-obsidian-900 border-2 border-gold-400/60 shadow-[0_25px_80px_rgba(0,0,0,0.9)] shrink-0">
+      <div class="relative w-[270px] sm:w-[310px] aspect-[9/16] rounded-3xl overflow-hidden bg-neutral-950 border-2 border-gold-400/60 shadow-[0_25px_80px_rgba(0,0,0,0.95)] shrink-0">
         <video id="lightbox-real-video" playsinline loop class="hidden w-full h-full object-cover"></video>
         <canvas id="reel-motion-canvas" width="540" height="960" class="w-full h-full object-cover"></canvas>
 
         <!-- Top-Right Watermark Logo -->
         <div class="absolute top-3 right-3 w-9 h-9 rounded-full p-0.5 bg-gold-400/80 shadow-md pointer-events-none">
-          <img src="assets/2.webp" onerror="handleBrandLogoError(this)" alt="Watermark" class="brand-logo-img w-full h-full rounded-full object-cover" />
+          <img src="file_00000000383c81f59cea6d7333c17d9f.png" onerror="handleBrandLogoError(this)" alt="Watermark" class="brand-logo-img w-full h-full rounded-full object-cover" />
         </div>
 
         <!-- Playback & Audio Controls Overlay -->
-        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 bg-obsidian-950/80 backdrop-blur-md px-3 py-2 rounded-2xl border border-white/15">
+        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 bg-black/85 backdrop-blur-md px-3 py-2 rounded-2xl border border-white/15">
           <button id="lightbox-play-btn" onclick="toggleLightboxPlayback()" class="text-[11px] font-mono font-bold text-white hover:text-gold-300 cursor-pointer">
             ❚❚ Pause
           </button>
@@ -1110,13 +1421,13 @@
         <h3 id="lightbox-title" class="mt-3 font-display font-extrabold text-2xl sm:text-4xl text-white">Client Campaign</h3>
         <p id="lightbox-subtitle" class="mt-1 font-serif italic text-base sm:text-lg text-gold-300">9:16 Promotional Reel</p>
         <p id="lightbox-desc" class="mt-4 text-xs sm:text-sm text-ivory-200/80 leading-relaxed">
-          Produced, edited, and promoted by Shanmuk Murugula (@shanmukmurugula).
+          Produced, edited, and promoted by Shanmuk Murugula (@shannU_edits).
         </p>
         <div class="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-3">
           <button onclick="document.getElementById('local-videos-input').click()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-ivory-100 text-xs font-mono font-bold border border-white/15 cursor-pointer">
             📁 Link Local .mp4
           </button>
-          <a href="tel:+918639199450" class="px-4 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-obsidian-950 text-xs font-bold">
+          <a href="tel:+918639199450" class="px-4 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-black text-xs font-bold">
             Call +91 8639199450
           </a>
         </div>
@@ -1142,44 +1453,44 @@
   <!-- ===================================================================== -->
   <!-- MODAL 2: PACKAGE & STRATEGY CALL ENQUIRY MODAL                        -->
   <!-- ===================================================================== -->
-  <div id="enquiry-modal" class="hidden fixed inset-0 z-50 bg-obsidian-950/85 backdrop-blur-lg flex items-center justify-center p-4">
-    <div class="relative w-full max-w-lg rounded-3xl bg-ivory-50 text-obsidian-950 border-2 border-gold-400/60 shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
-      <button onclick="closeEnquiryModal()" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-obsidian-950/10 hover:bg-crimson-700 hover:text-white flex items-center justify-center font-bold text-sm transition-colors cursor-pointer">
+  <div id="enquiry-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-lg flex items-center justify-center p-4">
+    <div class="relative w-full max-w-lg rounded-3xl bg-neutral-950 text-ivory-50 border border-gold-400/50 shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+      <button onclick="closeEnquiryModal()" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-crimson-700 text-white flex items-center justify-center font-bold text-sm transition-colors cursor-pointer">
         ✕
       </button>
 
-      <span class="text-[11px] font-mono uppercase tracking-widest text-crimson-700 font-bold">SHANMUK MURUGULA • DIRECT BOOKING</span>
-      <h3 id="modal-package-title" class="mt-1 font-display font-extrabold text-2xl sm:text-3xl text-obsidian-950">Campaign Enquiry</h3>
-      <p id="modal-package-subtitle" class="mt-1 text-xs font-mono text-obsidian-800/75">Kickoff Date: 18 Dec 2026 • +91 8639199450</p>
+      <span class="text-[11px] font-mono uppercase tracking-widest text-gold-300 font-bold">SHANMUK MURUGULA • DIRECT BOOKING</span>
+      <h3 id="modal-package-title" class="mt-1 font-display font-extrabold text-2xl sm:text-3xl text-white">Campaign Enquiry</h3>
+      <p id="modal-package-subtitle" class="mt-1 text-xs font-mono text-ivory-200/70">Kickoff Date: 18 Dec 2026 • +91 8639199450</p>
 
       <form onsubmit="handleModalEnquirySubmit(event)" class="mt-6 space-y-4">
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-obsidian-900 mb-1">Your Name / Brand *</label>
-          <input type="text" required placeholder="e.g., Aranya Cafe / Your Name" class="w-full px-4 py-2.5 rounded-xl bg-white border border-obsidian-950/15 text-sm focus:outline-none focus:border-crimson-700" />
+          <label class="block text-xs font-bold uppercase tracking-wider text-ivory-200/80 mb-1">Your Name / Brand *</label>
+          <input type="text" required placeholder="e.g., Aranya Cafe / Your Name" class="w-full px-4 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white focus:outline-none focus:border-gold-400" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-obsidian-900 mb-1">Phone / WhatsApp *</label>
-            <input type="tel" required placeholder="+91 86391 99450" class="w-full px-4 py-2.5 rounded-xl bg-white border border-obsidian-950/15 text-sm focus:outline-none focus:border-crimson-700" />
+            <label class="block text-xs font-bold uppercase tracking-wider text-ivory-200/80 mb-1">Phone / WhatsApp *</label>
+            <input type="tel" required placeholder="+91 86391 99450" class="w-full px-4 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white focus:outline-none focus:border-gold-400" />
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-obsidian-900 mb-1">Preferred Kickoff Date</label>
-            <input id="modal-date-input" type="text" value="18 Dec 2026" class="w-full px-4 py-2.5 rounded-xl bg-white border border-obsidian-950/15 text-sm focus:outline-none focus:border-crimson-700" />
+            <label class="block text-xs font-bold uppercase tracking-wider text-ivory-200/80 mb-1">Preferred Kickoff Date</label>
+            <input id="modal-date-input" type="text" value="18 Dec 2026" class="w-full px-4 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white focus:outline-none focus:border-gold-400" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-obsidian-900 mb-1">Campaign Duration</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-ivory-200/80 mb-1">Campaign Duration</label>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="adjustModalDuration(-1)" class="w-10 h-10 rounded-xl bg-white border border-obsidian-950/15 font-bold hover:bg-crimson-700 hover:text-white transition-colors cursor-pointer">-</button>
-            <input id="modal-duration-input" type="text" readonly value="1 Month" class="flex-1 text-center px-3 py-2 rounded-xl bg-white border border-obsidian-950/15 text-sm font-bold" />
-            <button type="button" onclick="adjustModalDuration(1)" class="w-10 h-10 rounded-xl bg-white border border-obsidian-950/15 font-bold hover:bg-crimson-700 hover:text-white transition-colors cursor-pointer">+</button>
+            <button type="button" onclick="adjustModalDuration(-1)" class="w-10 h-10 rounded-xl bg-black border border-white/15 font-bold hover:bg-crimson-700 text-white transition-colors cursor-pointer">-</button>
+            <input id="modal-duration-input" type="text" readonly value="1 Month" class="flex-1 text-center px-3 py-2 rounded-xl bg-black border border-white/15 text-sm font-bold text-white" />
+            <button type="button" onclick="adjustModalDuration(1)" class="w-10 h-10 rounded-xl bg-black border border-white/15 font-bold hover:bg-crimson-700 text-white transition-colors cursor-pointer">+</button>
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-obsidian-900 mb-1">Campaign Requirements</label>
-          <textarea id="modal-notes-input" rows="3" placeholder="Tell Shanmuk about your 9:16 video reels, offer promo, or Meta Ads goals..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-obsidian-950/15 text-sm focus:outline-none focus:border-crimson-700"></textarea>
+          <label class="block text-xs font-bold uppercase tracking-wider text-ivory-200/80 mb-1">Campaign Requirements</label>
+          <textarea id="modal-notes-input" rows="3" placeholder="Tell Shanmuk about your 9:16 video reels, offer promo, or Meta Ads goals..." class="w-full px-4 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white focus:outline-none focus:border-gold-400"></textarea>
         </div>
-        <button type="submit" class="w-full bg-crimson-700 hover:bg-crimson-800 text-white font-semibold text-sm py-3.5 rounded-xl shadow-lg transition-all cursor-pointer">
+        <button type="submit" class="w-full bg-crimson-700 hover:bg-crimson-600 text-white font-semibold text-sm py-3.5 rounded-xl border border-gold-400/40 shadow-lg transition-all cursor-pointer">
           Confirm &amp; Send Enquiry ↗
         </button>
       </form>
@@ -1189,7 +1500,7 @@
   <!-- ===================================================================== -->
   <!-- TOAST NOTIFICATION BANNER                                             -->
   <!-- ===================================================================== -->
-  <div id="toast-notification" class="hidden fixed bottom-6 right-6 z-50 max-w-sm rounded-2xl bg-obsidian-950/95 backdrop-blur-xl text-ivory-50 border border-gold-400/50 px-5 py-3.5 shadow-2xl flex items-center gap-3">
+  <div id="toast-notification" class="hidden fixed top-20 right-4 sm:top-24 sm:right-6 z-50 max-w-sm rounded-2xl bg-neutral-950/95 backdrop-blur-xl text-ivory-50 border border-gold-400/50 px-5 py-3.5 shadow-2xl flex items-center gap-3">
     <span class="w-2.5 h-2.5 rounded-full bg-gold-400 shrink-0 animate-ping"></span>
     <p id="toast-message" class="text-xs sm:text-sm font-medium">Action completed!</p>
   </div>
@@ -1220,7 +1531,7 @@
           'SAYANTRAM SANGEETAM • TICKETS ₹199 / ₹149'
         ],
         desc: 'Promotional 9:16 event reel for Aranya Cafe, Bapatla launching their first-ever live Telugu/Indie acoustic jam session with kinetic Telugu captions and ticket tier overlays.',
-        videoUrl: 'videos/aranya cafe.mp4'
+        videoUrl: 'aranya cafe.mp4'
       },
       {
         id: 'swaraj-military-hotel',
@@ -1242,7 +1553,7 @@
           'SWARAJ MILITARY HOTEL • GOLD LION CREST'
         ],
         desc: 'Mouth-watering macro culinary reel & custom gold lion crest outro for Swaraj Military Hotel in Chirala, showcasing authentic pressure-cooker mutton pulao and tawa rotis.',
-        videoUrl: 'videos/swaraj.mp4'
+        videoUrl: 'swaraj.mp4'
       },
       {
         id: 'vasu-fashions-chirala',
@@ -1264,7 +1575,7 @@
           'VASU FASHIONS • BANDLAMUDI COMPLEX, CHIRALA'
         ],
         desc: 'High-converting retail offer reel for Vasu Fashions (Chirala) featuring ₹99 Crepe, Laser & Metal Chiffon sarees, AI lookbook transitions, and the VS metallic-gold emblem reveal.',
-        videoUrl: 'videos/vasu fashions.mp4'
+        videoUrl: 'vasu fashions.mp4'
       },
       {
         id: 'sri-vishnu-motors-yamaha',
@@ -1286,7 +1597,7 @@
           'WEEKLY LED TV LUCKY DRAW • BOSE NAGAR, CHIRALA'
         ],
         desc: 'Full-funnel festive offer reel for Sri Vishnu Motors Yamaha (Chirala) highlighting MT-15 (₹25K DP), FZS (₹15K DP), weekly LED TV draws, and custom 3D Chirala landmark map animation.',
-        videoUrl: 'videos/yamaha showroom.mp4'
+        videoUrl: 'yamaha showroom.mp4'
       },
       {
         id: 'veeraswamy-military-hotel',
@@ -1308,7 +1619,7 @@
           'AUTHENTIC CUSTOMER REVIEWS • VEERASWAMY'
         ],
         desc: 'Rich culinary storytelling reel for Veeraswamy Military Hotel showcasing steaming banana-leaf meals, mutton curry, prawns roast, and live customer reactions.',
-        videoUrl: 'videos/veeraswamy.mp4'
+        videoUrl: 'veeraswamy.mp4'
       },
       {
         id: 'ramesh-youth-fashions',
@@ -1330,7 +1641,7 @@
           'STRETCHABLE POLOS • TRACKS • KIDSWEAR'
         ],
         desc: 'Retail apparel showcase at Kamadhenu Complex (Shop No. 17, Chirala) highlighting stretchable Technosport polos, track pants, and kidswear with animated price callouts.',
-        videoUrl: 'videos/tecno sports.mp4'
+        videoUrl: 'tecno sports.mp4'
       },
       {
         id: 'aranya-eco-resorts',
@@ -1352,7 +1663,7 @@
           'MINIMALIST LUXURY BEDROOM SUITE'
         ],
         desc: 'Crisp high-contrast black-and-white architectural walkthrough reel showcasing Aranya Eco Resorts A-frame boutique villa cabin, marble bath suite, and minimalist suite.',
-        videoUrl: 'videos/aranya eco resorts.mp4'
+        videoUrl: 'aranya eco resorts.mp4'
       },
       {
         id: 'berolss',
@@ -1375,6 +1686,50 @@
         ],
         desc: 'Fast-paced commercial product promo edit engineered with rhythmic speed-ramps, kinetic captions, and direct-response CTA overlays.',
         videoUrl: null
+      },
+      {
+        id: 'sheru-bhai-series',
+        matchKeys: ['sheru'],
+        title: 'Sheru Bhai, Fox Bhai & Tiger Bhai',
+        subtitle: 'Telugu Viral Comedy Series',
+        category: 'viral',
+        categoryLabel: 'VIRAL COMEDY SERIES',
+        duration: '0:45',
+        metrics: '420K+ Organic Views • 19K Shares',
+        accentColor: '#ffb703',
+        secondaryColor: '#5a0c18',
+        badgeIcon: '🎬',
+        hookText: 'SHERU BHAI & GANG',
+        tagline: 'EPISODE 04 • TELUGU VIRAL COMEDY',
+        scenes: [
+          'SHERU BHAI VS FOX BHAI SHOWDOWN',
+          'PUNCHY TELUGU VOICEOVER & SFX',
+          'SUBSCRIBE FOR EPISODE 05'
+        ],
+        desc: 'High-retention episodic character comedy series combining punchy Telugu voiceovers, dynamic zoom cuts, and viral sound effects.',
+        videoUrl: null
+      },
+      {
+        id: 'glixson-ai',
+        matchKeys: ['glixson'],
+        title: 'GLIXSON',
+        subtitle: 'Futuristic Sci-Fi AI Narrative',
+        category: 'ai',
+        categoryLabel: 'AI SCI-FI FILM',
+        duration: '0:40',
+        metrics: '290K+ Views • AI VFX + SFX',
+        accentColor: '#38bdf8',
+        secondaryColor: '#1e0408',
+        badgeIcon: '🤖',
+        hookText: 'GLIXSON // 2099',
+        tagline: 'NEXT-GEN AI VISUAL NARRATIVE',
+        scenes: [
+          'CYBERNETIC HORIZON // YEAR 2099',
+          'GENERATIVE AI CINEMATOGRAPHY',
+          'SPATIAL AUDIO & FILM GRADE'
+        ],
+        desc: 'Cybernetic futuristic short film blending generative AI cinematography, custom spatial sound design, and dramatic color grading.',
+        videoUrl: null
       }
     ];
 
@@ -1386,8 +1741,8 @@
         <defs>
           <radialGradient id="bg" cx="50%" cy="38%" r="70%">
             <stop offset="0%" stop-color="${item.secondaryColor}"/>
-            <stop offset="65%" stop-color="#120609"/>
-            <stop offset="100%" stop-color="#070405"/>
+            <stop offset="65%" stop-color="#0b0608"/>
+            <stop offset="100%" stop-color="#000000"/>
           </radialGradient>
           <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#fff0b8"/>
@@ -1397,7 +1752,7 @@
         </defs>
         <rect width="720" height="960" fill="url(#bg)"/>
         <circle cx="360" cy="360" r="195" fill="none" stroke="url(#ring)" stroke-width="2" stroke-opacity="0.35" stroke-dasharray="14 10"/>
-        <circle cx="360" cy="360" r="142" fill="#090506" fill-opacity="0.78" stroke="url(#ring)" stroke-width="4"/>
+        <circle cx="360" cy="360" r="142" fill="#000000" fill-opacity="0.82" stroke="url(#ring)" stroke-width="4"/>
         <text x="360" y="348" text-anchor="middle" font-size="76">${item.badgeIcon || '🎬'}</text>
         <text x="360" y="425" text-anchor="middle" fill="${item.accentColor}" font-family="monospace" font-size="18" font-weight="bold" letter-spacing="4">9:16 CLIENT REEL</text>
         <text x="360" y="575" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="32" font-weight="800">${safeTitle}</text>
@@ -1425,7 +1780,7 @@
       {
         title: '9:16 Promo Reels',
         tag: 'SHORT-FORM VIDEO',
-        rotate: '-rotate-3',
+        rotate: '-rotate-2',
         icon: '🎬',
         desc: 'End-to-end scripting, on-site shooting, and kinetic CapCut editing for Instagram Reels & YouTube Shorts (like Aranya Cafe & Vasu Fashions).'
       },
@@ -1453,7 +1808,7 @@
       {
         title: 'Content & Calendar',
         tag: 'MONTHLY GROWTH',
-        rotate: 'rotate-3',
+        rotate: 'rotate-2',
         icon: '📅',
         desc: 'Full monthly content calendars, festive campaign planning (Dasara, Deepavali, Sravana Masam), and analytics reporting.'
       }
@@ -1588,14 +1943,15 @@
     let coverflowOffset = 0;
     let activeCustomCategory = 0;
     let selectedCustomServices = new Set();
-    let calendarMonthIndex = 0; // 0 = December 2026, 1 = January 2027
+    let calendarMonthIndex = 0;
     let selectedDayNum = 18;
     let modalDurationMonths = 1;
-    let lutState = 0; // 0 = default, 1 = golden, 2 = noir
-    let footerIrisLockedOpen = window.footerIrisLockedOpen || false;
+    let lutState = 0;
 
     // INITIALIZATION ON LOAD
     window.addEventListener('DOMContentLoaded', () => {
+      initCinemaPreloader();
+      initKpiCounters();
       renderHeroStrip();
       renderServicesDeck();
       renderCalendar();
@@ -1607,7 +1963,106 @@
       renderMasonry12();
       initScrollRevealAndProgress();
       initCustomCursor();
+      initScrollParallax();
+      init3DTiltCards();
     });
+
+    // CINEMA CURTAIN PRELOADER
+    function initCinemaPreloader() {
+      const preloader = document.getElementById('cinema-preloader');
+      const fill = document.getElementById('preloader-progress-fill');
+      const badge = document.getElementById('preloader-center-badge');
+      if (!preloader) return;
+
+      requestAnimationFrame(() => {
+        if (fill) fill.style.width = '100%';
+      });
+
+      setTimeout(() => {
+        if (badge) {
+          badge.style.opacity = '0';
+          badge.style.transform = 'scale(0.92)';
+        }
+        preloader.classList.add('preloader-open');
+      }, 550);
+
+      setTimeout(() => {
+        preloader.classList.add('preloader-done');
+      }, 1350);
+    }
+
+    // ANIMATED KPI COUNTERS
+    function initKpiCounters() {
+      document.querySelectorAll('.kpi-counter').forEach(el => {
+        const target = parseFloat(el.dataset.target || '0');
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const suffix = el.dataset.suffix || '';
+        const duration = 1400;
+        const start = performance.now();
+
+        function step(now) {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const val = (target * eased).toFixed(decimals);
+          el.textContent = `${val}${suffix}`;
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // SUBTLE SCROLL PARALLAX FOR HERO WORDMARK & PROCESS LENS
+    function initScrollParallax() {
+      const wordmark = document.getElementById('hero-giant-wordmark');
+      const processSection = document.getElementById('process-section');
+      const processRing = document.getElementById('process-lens-ring');
+      const processPreview = document.getElementById('process-lens-preview');
+
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY || document.documentElement.scrollTop;
+        if (wordmark && y < window.innerHeight * 1.2) {
+          const progress = Math.min(1, y / window.innerHeight);
+          wordmark.style.transform = `translate3d(0, ${(progress * 42).toFixed(1)}px, 0) scale(${(1 + progress * 0.1).toFixed(3)})`;
+        }
+        if (processSection && processRing) {
+          const rect = processSection.getBoundingClientRect();
+          if (rect.top < window.innerHeight && rect.bottom > 0) {
+            const pct = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+            const deg = pct * 220;
+            processRing.style.transform = `rotate(${deg.toFixed(1)}deg)`;
+            if (processPreview) processPreview.style.transform = `rotate(${-deg.toFixed(1)}deg)`;
+          }
+        }
+      }, { passive: true });
+    }
+
+    // 3D PERSPECTIVE TILT CARDS
+    function init3DTiltCards() {
+      document.addEventListener('mousemove', (e) => {
+        const tiltEl = e.target.closest('.tilt-card');
+        if (!tiltEl) return;
+        const rect = tiltEl.getBoundingClientRect();
+        const relX = (e.clientX - rect.left) / Math.max(1, rect.width);
+        const relY = (e.clientY - rect.top) / Math.max(1, rect.height);
+        const rotateY = (relX - 0.5) * 10;
+        const rotateX = (0.5 - relY) * 10;
+        tiltEl.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+        const glare = tiltEl.querySelector('.tilt-glare');
+        if (glare) {
+          glare.style.opacity = '1';
+          glare.style.background = `radial-gradient(circle at ${(relX * 100).toFixed(0)}% ${(relY * 100).toFixed(0)}%, rgba(255, 245, 204, 0.18), transparent 65%)`;
+        }
+      }, { passive: true });
+
+      document.addEventListener('mouseout', (e) => {
+        const tiltEl = e.target.closest('.tilt-card');
+        if (tiltEl && !tiltEl.contains(e.relatedTarget)) {
+          tiltEl.style.transform = '';
+          const glare = tiltEl.querySelector('.tilt-glare');
+          if (glare) glare.style.opacity = '0';
+        }
+      }, { passive: true });
+    }
 
     // NAVIGATION & VIEW SWITCHING
     function switchView(viewName) {
@@ -1653,27 +2108,99 @@
         document.body.classList.add('lut-noir');
         showToast('Cinema Grade: High-Contrast Noir LUT');
       } else {
-        showToast('Cinema Grade: Signature Royal Crimson');
+        showToast('Cinema Grade: Pure Dark Black');
       }
     }
 
-    // HERO REEL STRIP RENDERING
+    // HERO REEL STRIP RENDERING + HOVER VIEWFINDER POP-UP CONTROLLER
+    let heroPopupIdleTimer = null;
+    let heroPopupAutoIdx = 0;
+
+    function triggerHeroViewfinderPopup(idx, isUserHover = true) {
+      const item = WORKS_DATA[idx % WORKS_DATA.length];
+      if (!item) return;
+
+      if (isUserHover && heroPopupIdleTimer) {
+        clearInterval(heroPopupIdleTimer);
+        heroPopupIdleTimer = null;
+      }
+
+      const leftCard = document.getElementById('hero-popup-left');
+      const rightCard = document.getElementById('hero-popup-right');
+      const showOnLeft = idx % 2 === 0;
+
+      if (showOnLeft && leftCard) {
+        const img = document.getElementById('hero-popup-left-img');
+        const title = document.getElementById('hero-popup-left-title');
+        const tag = document.getElementById('hero-popup-left-tag');
+        const metric = document.getElementById('hero-popup-left-metric');
+        if (img) img.src = getWorkPosterSvg(item);
+        if (title) title.textContent = item.title;
+        if (tag) tag.textContent = item.categoryLabel || 'CLIENT REEL';
+        if (metric) metric.textContent = item.metrics || item.subtitle;
+
+        leftCard.classList.add('is-active');
+        if (rightCard) rightCard.classList.remove('is-active');
+      } else if (rightCard) {
+        const img = document.getElementById('hero-popup-right-img');
+        const title = document.getElementById('hero-popup-right-title');
+        const tag = document.getElementById('hero-popup-right-tag');
+        const metric = document.getElementById('hero-popup-right-metric');
+        if (img) img.src = getWorkPosterSvg(item);
+        if (title) title.textContent = item.title;
+        if (tag) tag.textContent = item.categoryLabel || 'CLIENT REEL';
+        if (metric) metric.textContent = item.metrics || item.subtitle;
+
+        rightCard.classList.add('is-active');
+        if (leftCard) leftCard.classList.remove('is-active');
+      }
+    }
+
+    function clearHeroViewfinderPopups() {
+      const leftCard = document.getElementById('hero-popup-left');
+      const rightCard = document.getElementById('hero-popup-right');
+      if (leftCard) leftCard.classList.remove('is-active');
+      if (rightCard) rightCard.classList.remove('is-active');
+    }
+
     function renderHeroStrip() {
       const strip = document.getElementById('hero-reel-strip');
       if (!strip) return;
-      strip.innerHTML = WORKS_DATA.slice(0, 7).map((item, idx) => {
+      strip.innerHTML = WORKS_DATA.slice(0, 6).map((item, idx) => {
         const poster = getWorkPosterSvg(item);
         return `
-          <button onclick="openReelLightbox(${idx})" onmouseenter="this.querySelector('video') && this.querySelector('video').play().catch(()=>{})" onmouseleave="this.querySelector('video') && this.querySelector('video').pause()" class="relative shrink-0 w-36 sm:w-44 h-24 sm:h-28 rounded-2xl overflow-hidden border border-gold-400/35 bg-obsidian-900 shadow-xl group cursor-pointer text-left">
+          <button
+            onclick="openReelLightbox(${idx})"
+            onmouseenter="triggerHeroViewfinderPopup(${idx}, true); this.querySelector('video') && this.querySelector('video').play().catch(()=>{})"
+            onmouseleave="clearHeroViewfinderPopups(); this.querySelector('video') && this.querySelector('video').pause()"
+            class="relative shrink-0 w-44 sm:w-52 md:w-56 aspect-[16/10] rounded-xl overflow-hidden border border-white/20 hover:border-white/60 bg-neutral-950 shadow-[0_14px_38px_rgba(0,0,0,0.92)] group cursor-pointer text-left transition-all duration-300 hover:-translate-y-4 hover:-rotate-3 hover:scale-105 hover:z-30"
+          >
             <img src="${poster}" alt="${item.title}" class="work-poster-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             ${item.videoUrl ? `<video src="${item.videoUrl}" muted loop playsinline onloadeddata="handleCardVideoLoaded(this)" onerror="handleCardVideoError(this)" class="hidden absolute inset-0 w-full h-full object-cover"></video>` : ''}
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-transparent to-transparent p-2.5 flex flex-col justify-end">
-              <span class="text-[9px] font-mono text-gold-300 uppercase truncate">${item.duration} • PLAY</span>
-              <p class="text-[11px] font-bold text-white truncate">${item.title}</p>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/20 p-2.5 flex flex-col justify-between">
+              <div class="flex justify-between text-white/75 font-mono text-[10px] leading-none">
+                <span>┌</span>
+                <span class="text-[9px] text-gold-300 uppercase">${item.duration}</span>
+                <span>┐</span>
+              </div>
+              <div>
+                <p class="text-[11px] font-bold text-white truncate px-1">${item.title}</p>
+                <div class="flex justify-between text-white/75 font-mono text-[10px] leading-none mt-0.5">
+                  <span>└</span>
+                  <span>┘</span>
+                </div>
+              </div>
             </div>
           </button>
         `;
       }).join('');
+
+      if (heroPopupIdleTimer) clearInterval(heroPopupIdleTimer);
+      setTimeout(() => triggerHeroViewfinderPopup(0, false), 1400);
+      heroPopupIdleTimer = setInterval(() => {
+        heroPopupAutoIdx = (heroPopupAutoIdx + 1) % 6;
+        triggerHeroViewfinderPopup(heroPopupAutoIdx, false);
+      }, 3600);
     }
 
     // SERVICES FANNED DECK RENDERING
@@ -1681,11 +2208,12 @@
       const deck = document.getElementById('services-fanned-deck');
       if (!deck) return;
       deck.innerHTML = SERVICES_DATA.map((srv, idx) => `
-        <button onclick="selectServiceCard(${idx})" class="service-deck-card ${srv.rotate} rounded-3xl bg-gradient-to-b from-crimson-900/90 to-obsidian-900 border border-gold-400/30 hover:border-gold-400 p-5 text-left shadow-2xl transition-all duration-300 hover:rotate-0 hover:scale-105 flex flex-col justify-between min-h-[210px] cursor-pointer">
+        <button onclick="selectServiceCard(${idx})" class="service-deck-card tilt-card relative overflow-hidden ${srv.rotate} rounded-3xl bg-neutral-950 border border-white/15 hover:border-gold-400 p-5 text-left shadow-2xl transition-all duration-300 hover:rotate-0 hover:scale-105 flex flex-col justify-between min-h-[210px] cursor-pointer">
+          <div class="tilt-glare"></div>
           <div>
             <div class="flex items-center justify-between">
               <span class="text-2xl">${srv.icon}</span>
-              <span class="text-[9px] font-mono uppercase tracking-widest text-gold-300 px-2 py-0.5 rounded-full bg-obsidian-950/70">${srv.tag}</span>
+              <span class="text-[9px] font-mono uppercase tracking-widest text-gold-300 px-2 py-0.5 rounded-full bg-black border border-gold-400/30">${srv.tag}</span>
             </div>
             <h3 class="mt-4 font-display font-bold text-lg text-white leading-snug">${srv.title}</h3>
           </div>
@@ -1730,11 +2258,11 @@
         const isBooked = month.booked.includes(d);
         const isSelected = d === selectedDayNum;
         if (isBooked) {
-          html += `<span class="py-2 rounded-lg bg-obsidian-950/10 text-obsidian-950/35 text-xs font-mono line-through">${d}</span>`;
+          html += `<span class="py-2 rounded-lg bg-white/5 text-ivory-200/30 text-xs font-mono line-through">${d}</span>`;
         } else if (isSelected) {
           html += `<button onclick="selectCalendarDay(${d})" class="py-2 rounded-lg bg-crimson-700 text-white font-bold text-xs font-mono shadow-md ring-2 ring-gold-400 cursor-pointer">${d}</button>`;
         } else {
-          html += `<button onclick="selectCalendarDay(${d})" class="py-2 rounded-lg bg-white hover:bg-crimson-700 hover:text-white text-obsidian-950 text-xs font-mono font-semibold border border-obsidian-950/10 transition-colors cursor-pointer">${d}</button>`;
+          html += `<button onclick="selectCalendarDay(${d})" class="py-2 rounded-lg bg-neutral-950 hover:bg-crimson-700 text-ivory-100 text-xs font-mono font-semibold border border-white/10 transition-colors cursor-pointer">${d}</button>`;
         }
       }
       gridEl.innerHTML = html;
@@ -1774,15 +2302,15 @@
       document.querySelectorAll('.process-step-card').forEach((card, i) => {
         if (i === stepIdx) {
           card.classList.add('border-gold-400', 'scale-[1.02]');
-          card.classList.remove('border-transparent');
+          card.classList.remove('border-white/10');
         } else {
           card.classList.remove('border-gold-400', 'scale-[1.02]');
-          card.classList.add('border-transparent');
+          card.classList.add('border-white/10');
         }
       });
     }
 
-    // EXHIBITION TUNNEL DEPTH ZOOM
+    // EXHIBITION GALLERY POPULATE
     function populateExhibitionImages() {
       const map = [
         ['exhibit-img-left-1', 0],
@@ -1799,17 +2327,6 @@
       });
     }
 
-    function updateExhibitionZoom(val) {
-      const scale = Number(val) / 100;
-      const center = document.getElementById('exhibition-center-stage');
-      const left = document.getElementById('exhibition-left-wing');
-      const right = document.getElementById('exhibition-right-wing');
-      if (center) center.style.transform = `scale(${scale})`;
-      const spread = (scale - 1) * 140;
-      if (left) left.style.transform = `translateX(${-spread}px)`;
-      if (right) right.style.transform = `translateX(${spread}px)`;
-    }
-
     // FEATURED 3-CARD COVERFLOW CAROUSEL
     function renderFeaturedCoverflow() {
       const container = document.getElementById('featured-coverflow');
@@ -1822,18 +2339,17 @@
         const globalIdx = WORKS_DATA.findIndex(w => w.id === item.id);
         const isCenter = pos === 1;
         const cardStyle = isCenter
-          ? 'scale-100 md:scale-105 z-20 ring-4 ring-gold-400 shadow-2xl'
-          : 'scale-95 opacity-90 hover:opacity-100 shadow-xl';
-        // Staggered entrance animation delays
-        const delay = pos * 120;
+          ? 'z-20 ring-2 ring-gold-400 scale-[1.03] shadow-2xl'
+          : 'opacity-85 hover:opacity-100 shadow-xl';
 
         return `
-          <div onclick="openReelLightbox(${globalIdx})" onmouseenter="this.querySelector('video') && this.querySelector('video').play().catch(()=>{})" onmouseleave="this.querySelector('video') && this.querySelector('video').pause()" class="relative aspect-[4/5] rounded-3xl overflow-hidden bg-obsidian-950 border border-obsidian-950/15 transition-all duration-500 cursor-pointer group ${cardStyle} slide-in-up" style="animation-delay: ${delay}ms;">
+          <div onclick="openReelLightbox(${globalIdx})" onmouseenter="this.querySelector('video') && this.querySelector('video').play().catch(()=>{})" onmouseleave="this.querySelector('video') && this.querySelector('video').pause()" class="tilt-card relative aspect-[4/5] rounded-3xl overflow-hidden bg-neutral-950 border border-white/15 transition-all duration-500 cursor-pointer group ${cardStyle}">
+            <div class="tilt-glare"></div>
             <img src="${getWorkPosterSvg(item)}" alt="${item.title}" class="work-poster-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             ${item.videoUrl ? `<video src="${item.videoUrl}" muted loop playsinline onloadeddata="handleCardVideoLoaded(this)" onerror="handleCardVideoError(this)" class="hidden absolute inset-0 w-full h-full object-cover"></video>` : ''}
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/20 to-transparent p-5 flex flex-col justify-between">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent p-5 flex flex-col justify-between">
               <div class="flex items-center justify-between">
-                <span class="px-2.5 py-1 rounded-full bg-obsidian-950/80 border border-gold-400/40 text-[10px] font-mono text-gold-300">${item.categoryLabel}</span>
+                <span class="px-2.5 py-1 rounded-full bg-black/85 border border-gold-400/40 text-[10px] font-mono text-gold-300">${item.categoryLabel}</span>
                 <span class="w-9 h-9 rounded-full bg-crimson-700 text-white flex items-center justify-center text-xs shadow-lg group-hover:scale-110 transition-transform">▶</span>
               </div>
               <div>
@@ -1858,10 +2374,10 @@
       document.querySelectorAll('.work-filter-btn').forEach(btn => {
         if (btn.dataset.filter === filterKey) {
           btn.classList.add('bg-crimson-700', 'text-white');
-          btn.classList.remove('bg-white', 'text-obsidian-950');
+          btn.classList.remove('bg-neutral-950', 'text-ivory-100');
         } else {
           btn.classList.remove('bg-crimson-700', 'text-white');
-          btn.classList.add('bg-white', 'text-obsidian-950');
+          btn.classList.add('bg-neutral-950', 'text-ivory-100');
         }
       });
       renderAllWorksGrid();
@@ -1874,17 +2390,18 @@
         ? WORKS_DATA
         : WORKS_DATA.filter(item => item.category === currentWorkFilter);
 
-      grid.innerHTML = filtered.map((item, idx) => {
+      grid.innerHTML = filtered.map(item => {
         const globalIdx = WORKS_DATA.findIndex(w => w.id === item.id);
         return `
-          <div onclick="openReelLightbox(${globalIdx})" onmouseenter="this.querySelector('video') && this.querySelector('video').play().catch(()=>{})" onmouseleave="this.querySelector('video') && this.querySelector('video').pause()" class="rounded-3xl overflow-hidden bg-obsidian-950 text-ivory-50 border border-obsidian-950/15 shadow-xl hover:-translate-y-1.5 transition-all duration-300 cursor-pointer group flex flex-col slide-in-up" style="animation-delay: ${idx * 80}ms;">
-            <div class="relative aspect-[9/12] overflow-hidden bg-obsidian-900">
+          <div onclick="openReelLightbox(${globalIdx})" onmouseenter="this.querySelector('video') && this.querySelector('video').play().catch(()=>{})" onmouseleave="this.querySelector('video') && this.querySelector('video').pause()" class="tilt-card relative rounded-3xl overflow-hidden bg-neutral-950 text-ivory-50 border border-white/15 hover:border-gold-400/50 shadow-xl hover:-translate-y-1.5 transition-all duration-300 cursor-pointer group flex flex-col">
+            <div class="tilt-glare"></div>
+            <div class="relative aspect-[9/12] overflow-hidden bg-black">
               <img src="${getWorkPosterSvg(item)}" alt="${item.title}" class="work-poster-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               ${item.videoUrl ? `<video src="${item.videoUrl}" muted loop playsinline onloadeddata="handleCardVideoLoaded(this)" onerror="handleCardVideoError(this)" class="hidden absolute inset-0 w-full h-full object-cover"></video>` : ''}
-              <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-obsidian-950/85 border border-gold-400/40 text-[10px] font-mono text-gold-300">
+              <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/85 border border-gold-400/40 text-[10px] font-mono text-gold-300">
                 ${item.duration} • 9:16
               </div>
-              <div class="absolute inset-0 flex items-center justify-center bg-obsidian-950/20 group-hover:bg-obsidian-950/10 transition-colors">
+              <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-colors">
                 <span class="w-12 h-12 rounded-full bg-crimson-700/95 border-2 border-gold-300 text-white flex items-center justify-center text-sm shadow-2xl group-hover:scale-110 transition-transform">
                   ▶
                 </span>
@@ -1939,7 +2456,7 @@
             secondaryColor: '#6b0f1d',
             badgeIcon: '🎬',
             hookText: file.name.replace(/\.[^/.]+$/, '').toUpperCase(),
-            tagline: 'SHANMUK MURUGULA • @shanmukmurugula',
+            tagline: 'SHANMUK MURUGULA • @shannU_edits',
             scenes: ['CUSTOM CLIENT REEL'],
             desc: 'Local client video reel loaded directly into Shanmuk Murugula’s portfolio showcase.',
             videoUrl: blobUrl
@@ -2057,7 +2574,6 @@
       openEnquiryModal(item ? `Similar to: ${item.title}` : '9:16 Video Reel Campaign');
     };
 
-    // Multi-Scene Animated 9:16 Storyboard Player (Runs seamlessly for all client reels)
     function startReelCanvasAnimation(item) {
       const canvas = document.getElementById('reel-motion-canvas');
       if (!canvas) return;
@@ -2092,7 +2608,6 @@
         const sceneIndex = Math.floor(cyclePos / sceneDuration);
         const sceneProgress = (cyclePos % sceneDuration) / sceneDuration;
 
-        // Dynamic Gradient Backdrop
         const grad = ctx.createRadialGradient(
           w * 0.5 + Math.sin(tick * 1.3) * 45,
           h * 0.38 + Math.cos(tick) * 40,
@@ -2102,12 +2617,11 @@
           h * 0.78
         );
         grad.addColorStop(0, item.secondaryColor || '#6b0f1d');
-        grad.addColorStop(0.65, '#120609');
-        grad.addColorStop(1, '#070405');
+        grad.addColorStop(0.65, '#0b0608');
+        grad.addColorStop(1, '#000000');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
 
-        // Top Story Progress Bars (Instagram Reel / Story HUD)
         const barGap = 8;
         const barWidth = (w - 48 - barGap * (scenes.length - 1)) / scenes.length;
         scenes.forEach((_, idx) => {
@@ -2119,7 +2633,6 @@
           ctx.fillRect(bx, 22, barWidth * fillRatio, 4);
         });
 
-        // Rotating Metallic Crest Ring
         ctx.save();
         ctx.translate(w / 2, h * 0.36);
         ctx.rotate(tick * 0.45);
@@ -2131,8 +2644,7 @@
         ctx.stroke();
         ctx.restore();
 
-        // Inner Medallion Icon
-        ctx.fillStyle = 'rgba(9, 5, 6, 0.82)';
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
         ctx.beginPath();
         ctx.arc(w / 2, h * 0.36, 108, 0, Math.PI * 2);
         ctx.fill();
@@ -2141,29 +2653,38 @@
         ctx.textBaseline = 'middle';
         ctx.fillText(item.badgeIcon || '🎬', w / 2, h * 0.36);
 
-        // Animated Scene Hook Caption
         const activeCaption = scenes[sceneIndex] || item.hookText;
         const scalePop = 0.94 + Math.sin(Math.min(sceneProgress * 3, 1) * (Math.PI / 2)) * 0.06;
         ctx.save();
         ctx.translate(w / 2, h * 0.60);
         ctx.scale(scalePop, scalePop);
         ctx.fillStyle = '#ffffff';
-        ctx.font = '800 30px Syne, Inter, sans-serif';
+        ctx.font = '800 30px Manrope, Inter, sans-serif';
         const lines = wrapText(activeCaption, w - 72);
         lines.forEach((ln, lIdx) => {
           ctx.fillText(ln, 0, lIdx * 38);
         });
         ctx.restore();
 
-        // Client Location / Offer Tagline Pill
         ctx.fillStyle = item.accentColor || '#f3d27a';
         ctx.font = '700 14px JetBrains Mono, monospace';
-        ctx.fillText(item.tagline || item.subtitle, w / 2, h * 0.75);
+        ctx.fillText(item.tagline || item.subtitle, w / 2, h * 0.73);
 
-        // Creator Attribution Footer
+        const barCount = 24;
+        const specWidth = w - 120;
+        const singleBarW = specWidth / barCount - 4;
+        for (let b = 0; b < barCount; b++) {
+          const wave = Math.abs(Math.sin(tick * 4.5 + b * 0.55) * Math.cos(tick * 2.3 - b * 0.3));
+          const barH = 8 + wave * 34;
+          const bx = 60 + b * (singleBarW + 4);
+          const by = h * 0.78 - barH / 2;
+          ctx.fillStyle = b % 2 === 0 ? (item.accentColor || '#d4af37') : 'rgba(255, 255, 255, 0.55)';
+          ctx.fillRect(bx, by, singleBarW, barH);
+        }
+
         ctx.fillStyle = 'rgba(250, 246, 240, 0.65)';
         ctx.font = '600 12px JetBrains Mono, monospace';
-        ctx.fillText('EDITED BY SHANMUK MURUGULA • +91 8639199450', w / 2, h * 0.81);
+        ctx.fillText('EDITED BY SHANMUK MURUGULA • +91 8639199450', w / 2, h * 0.84);
 
         window.reelAnimFrame = requestAnimationFrame(renderFrame);
       }
@@ -2187,11 +2708,11 @@
         const isReversed = idx % 2 === 1;
 
         return `
-          <div id="${pkg.id}" class="max-w-6xl mx-auto rounded-3xl bg-obsidian-900/90 border border-gold-400/25 p-6 sm:p-10 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div id="${pkg.id}" class="max-w-6xl mx-auto rounded-3xl bg-neutral-950 border border-white/15 p-6 sm:p-10 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-5 ${isReversed ? 'lg:order-2' : ''}">
               <div onclick="openReelLightbox(${pkg.workIndex})" class="relative aspect-[4/3] rounded-2xl overflow-hidden border border-gold-400/40 cursor-pointer group">
                 <img src="${getWorkPosterSvg(refWork)}" alt="${pkg.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-transparent to-transparent p-4 flex items-end justify-between">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent p-4 flex items-end justify-between">
                   <span class="text-xs font-mono text-gold-300">Sample: ${refWork.title}</span>
                   <span class="px-3 py-1 rounded-full bg-crimson-700 text-white text-[11px] font-bold">▶ Preview</span>
                 </div>
@@ -2238,11 +2759,11 @@
         const refWork = WORKS_DATA[cat.workIndex] || WORKS_DATA[0];
         const isActive = idx === activeCustomCategory;
         return `
-          <button onclick="selectCustomCategory(${idx})" class="relative rounded-2xl overflow-hidden aspect-[4/3] text-left p-3 flex flex-col justify-between border-2 transition-all cursor-pointer ${isActive ? 'border-crimson-700 ring-4 ring-crimson-700/20 scale-[1.02]' : 'border-obsidian-950/15 opacity-85 hover:opacity-100'}">
+          <button onclick="selectCustomCategory(${idx})" class="relative rounded-2xl overflow-hidden aspect-[4/3] text-left p-3 flex flex-col justify-between border-2 transition-all cursor-pointer ${isActive ? 'border-gold-400 ring-2 ring-gold-400/30 scale-[1.02]' : 'border-white/15 opacity-80 hover:opacity-100'}">
             <img src="${getWorkPosterSvg(refWork)}" alt="${cat.title}" class="absolute inset-0 w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/45 to-obsidian-950/20"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-black/20"></div>
             <div class="relative z-10 flex items-center justify-between">
-              <span class="px-2 py-0.5 rounded bg-obsidian-950/80 text-[10px] font-mono text-gold-300 font-bold">${cat.num}</span>
+              <span class="px-2 py-0.5 rounded bg-black/85 text-[10px] font-mono text-gold-300 font-bold">${cat.num}</span>
               <span class="w-5 h-5 rounded-full bg-crimson-700 text-white text-xs flex items-center justify-center font-bold">${isActive ? '✓' : '+'}</span>
             </div>
             <p class="relative z-10 font-display font-bold text-xs sm:text-sm text-white leading-tight">${cat.title}</p>
@@ -2256,12 +2777,12 @@
       listContainer.innerHTML = activeCat.items.map(srv => {
         const isAdded = selectedCustomServices.has(srv.name);
         return `
-          <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-ivory-100/80 border border-obsidian-950/10">
+          <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-black border border-white/10">
             <div>
-              <p class="font-semibold text-xs sm:text-sm text-obsidian-950">${srv.name}</p>
-              <span class="text-[10px] font-mono uppercase tracking-wider text-crimson-700 font-bold">${srv.tag}</span>
+              <p class="font-semibold text-xs sm:text-sm text-white">${srv.name}</p>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-gold-300 font-bold">${srv.tag}</span>
             </div>
-            <button onclick="toggleCustomService('${srv.name.replace(/'/g, "\\'")}')" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${isAdded ? 'bg-crimson-700 text-white' : 'bg-white hover:bg-crimson-700 hover:text-white text-obsidian-950 border border-obsidian-950/15'}">
+            <button onclick="toggleCustomService('${srv.name.replace(/'/g, "\\'")}')" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${isAdded ? 'bg-crimson-700 text-white border border-gold-400/40' : 'bg-neutral-900 hover:bg-crimson-700 text-ivory-100 border border-white/15'}">
               ${isAdded ? '✓ Added' : '+ Add'}
             </button>
           </div>
@@ -2294,7 +2815,7 @@
       countEl.textContent = `${arr.length} service${arr.length === 1 ? '' : 's'} selected`;
 
       if (arr.length === 0) {
-        pillsEl.innerHTML = `<span class="text-xs text-obsidian-800/60">Click "+ Add" on any service to start building your custom retainer...</span>`;
+        pillsEl.innerHTML = `<span class="text-xs text-ivory-200/50">Click "+ Add" on any service to start building your custom retainer...</span>`;
       } else {
         pillsEl.innerHTML = arr.map(name => `
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-crimson-700 text-white text-[11px] font-medium">
@@ -2319,9 +2840,9 @@
       grid.innerHTML = items.map((item, idx) => {
         const realIdx = idx % WORKS_DATA.length;
         return `
-          <div onclick="openReelLightbox(${realIdx})" data-cursor-view="true" class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-obsidian-950 border border-obsidian-950/10 shadow-md cursor-pointer group">
+          <div onclick="openReelLightbox(${realIdx})" data-cursor-view="true" class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-neutral-950 border border-white/15 hover:border-gold-400 shadow-md cursor-pointer group">
             <img src="${getWorkPosterSvg(item)}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/85 via-transparent to-transparent p-3 flex items-end justify-between">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent p-3 flex items-end justify-between">
               <p class="text-[11px] font-bold text-white truncate">${item.title}</p>
               <span class="text-[10px] font-mono text-gold-300 shrink-0 ml-1">View</span>
             </div>
@@ -2393,15 +2914,11 @@
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
-            // Also trigger slide-in animation for work section cards
-            if (entry.target.classList.contains('slide-in-up')) {
-              setTimeout(() => entry.target.classList.add('visible'), 50);
-            }
           }
         });
       }, { threshold: 0.12 });
 
-      document.querySelectorAll('.reveal-up, .slide-in-up').forEach(el => observer.observe(el));
+      document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
 
       window.addEventListener('scroll', () => {
         const scrollTop = window.scrollY || document.documentElement.scrollTop;
