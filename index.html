@@ -58,9 +58,9 @@
 
   <!-- Early Global Helpers (Registered Before Body Parses Any Inline Handlers) -->
   <script>
-    window.BRAND_LOGO_PRIMARY = 'file_00000000383c81f59cea6d7333c17d9f.png';
-    window.EXECUTIVE_PORTRAIT_PRIMARY = 'my_image-1.webp';
-    window.EXECUTIVE_CUTOUT_PRIMARY = 'Confident Photographer Character Cutout_2.png';
+    window.BRAND_LOGO_PRIMARY = 'assets/brand-logo.png';
+    window.EXECUTIVE_PORTRAIT_PRIMARY = 'assets/executive-portrait.png';
+    window.EXECUTIVE_CUTOUT_PRIMARY = 'assets/executive-cutout.png';
 
     window.getBrandLogoFallbackSvg = function() {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
@@ -105,22 +105,45 @@
     };
 
     window.handleExecutivePortraitError = function(imgEl) {
-      if (!imgEl || imgEl.dataset.portraitFallbackApplied) return;
-      imgEl.dataset.portraitFallbackApplied = 'true';
-      imgEl.src = 'my_image-1.png';
+      if (!imgEl) return;
+      if (!imgEl.dataset.portraitStep1) {
+        imgEl.dataset.portraitStep1 = 'true';
+        imgEl.src = 'assets/executive-cutout.png';
+      } else if (!imgEl.dataset.portraitStep2) {
+        imgEl.dataset.portraitStep2 = 'true';
+        imgEl.src = 'assets/profile-photo-1.webp';
+      } else if (!imgEl.dataset.portraitStep3) {
+        imgEl.dataset.portraitStep3 = 'true';
+        imgEl.src = 'assets/profile-photo-1.png';
+      }
+    };
+
+    window.handleProfilePhotoUpload = function(event) {
+      const file = event && event.target && event.target.files && event.target.files[0];
+      if (!file) return;
+      const objUrl = URL.createObjectURL(file);
+      document.querySelectorAll('img.executive-profile-img').forEach(img => {
+        delete img.dataset.portraitStep1;
+        delete img.dataset.portraitStep2;
+        delete img.dataset.portraitStep3;
+        img.src = objUrl;
+      });
+      if (typeof showToast === 'function') {
+        showToast('Executive profile image updated!');
+      }
     };
 
     window.handleExecutiveCutoutError = function(imgEl) {
       if (!imgEl) return;
       if (!imgEl.dataset.cutoutStep1) {
         imgEl.dataset.cutoutStep1 = 'true';
-        imgEl.src = 'my_image-1.png';
+        imgEl.src = 'assets/profile-photo-1.png';
       } else if (!imgEl.dataset.cutoutStep2) {
         imgEl.dataset.cutoutStep2 = 'true';
-        imgEl.src = 'my_image-1 (1).png';
+        imgEl.src = 'assets/profile-photo-1.webp';
       } else if (!imgEl.dataset.cutoutStep3) {
         imgEl.dataset.cutoutStep3 = 'true';
-        imgEl.src = 'my_image-1.webp';
+        imgEl.src = 'assets/profile-photo-1.png';
       }
     };
 
@@ -455,14 +478,14 @@
   <input id="local-videos-input" type="file" accept="video/*" multiple class="hidden" onchange="handleLocalVideoFiles(event)" />
   <input id="brand-logo-file-input" type="file" accept="image/*" class="hidden" onchange="handleBrandLogoUpload(event)" />
   <input id="original-photo-file-input" type="file" accept="image/*" class="hidden" onchange="handleOriginalPhotoUpload(event)" />
-
+  <input id="profile-photo-file-input" type="file" accept="image/*" class="hidden" onchange="handleProfilePhotoUpload(event)" />
   <!-- Cinema Curtain Preloader -->
   <div id="cinema-preloader" class="fixed inset-0 z-[70] flex items-center justify-center overflow-hidden">
     <div class="curtain-panel-top absolute top-0 left-0 right-0 h-1/2 bg-black border-b border-gold-400/30"></div>
     <div class="curtain-panel-bottom absolute bottom-0 left-0 right-0 h-1/2 bg-black border-t border-gold-400/30"></div>
     <div id="preloader-center-badge" class="relative z-10 flex flex-col items-center text-center transition-all duration-500">
       <div class="w-20 h-20 rounded-full p-1 bg-gradient-to-tr from-gold-600 via-gold-300 to-gold-500 shadow-[0_0_45px_rgba(212,175,55,0.4)]">
-        <img src="file_00000000383c81f59cea6d7333c17d9f.png" onerror="handleBrandLogoError(this)" alt="Shanmuk Executive Crest" class="brand-logo-img w-full h-full rounded-full object-cover" />
+        <img src="assets/brand-logo.png" onerror="handleBrandLogoError(this)" alt="Shanmuk Executive Crest" class="brand-logo-img w-full h-full rounded-full object-cover" />
       </div>
       <p class="mt-4 font-mono text-[11px] tracking-[0.35em] text-gold-300 uppercase">SHANMUK MURUGULA</p>
       <p class="mt-1 font-mono text-[9px] tracking-[0.25em] text-ivory-200/60 uppercase">DIGITAL MARKETING EXECUTIVE</p>
@@ -496,7 +519,7 @@
     <!-- Unmodified Uploaded Cutout -->
     <div class="relative w-16 h-24 sm:w-20 sm:h-32 md:w-24 md:h-36 flex items-end justify-center drop-shadow-[0_14px_28px_rgba(0,0,0,0.95)] group-hover:scale-105 transition-transform duration-300">
       <img
-        src="Confident Photographer Character Cutout_2.png"
+        src="assets/executive-cutout.png"
         onerror="handleExecutiveCutoutError(this)"
         alt="Shanmuk Murugula Contact Shortcut"
         class="floating-shortcut-cutout w-full h-full object-contain object-bottom"
@@ -561,7 +584,7 @@
 
       <!-- Center Circular Portrait Brand Medallion -->
       <button onclick="switchView('home'); scrollToSection('hero-section')" title="Shanmuk Murugula — Digital Marketing Executive" class="relative shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-full p-0.5 bg-gradient-to-tr from-gold-600 via-gold-300 to-gold-500 shadow-[0_0_20px_rgba(212,175,55,0.4)] hover:scale-110 transition-transform cursor-pointer">
-        <img src="file_00000000383c81f59cea6d7333c17d9f.png" onerror="handleBrandLogoError(this)" alt="Shanmuk Murugula Logo" class="brand-logo-img w-full h-full rounded-full object-cover object-center bg-black" />
+        <img src="assets/brand-logo.png" onerror="handleBrandLogoError(this)" alt="Shanmuk Murugula Logo" class="brand-logo-img w-full h-full rounded-full object-cover object-center bg-black" />
       </button>
 
       <!-- Right Navigation & CTAs -->
@@ -653,7 +676,7 @@
         <!-- LAYER 3 (z-20): LARGE CENTERED FOREGROUND PHOTOGRAPH (UNMODIFIED ORIGINAL CUTOUT) -->
         <div class="hero-character-enter relative z-[20] pointer-events-none flex flex-col items-center justify-end w-full px-4 mx-auto">
           <img
-            src="Confident Photographer Character Cutout_2.png"
+            src="assets/executive-cutout.png"
             onerror="handleExecutiveCutoutError(this)"
             alt="Shanmuk Murugula — Digital Marketing Executive & Photographer"
             style="filter: none;"
@@ -687,7 +710,7 @@
           <span class="inline-block w-14 h-px bg-white/30"></span>
         </div>
         <div class="flex items-center gap-4 pr-16 sm:pr-24">
-          <button onclick="scrollToSection('works-section')" class="text-gold-300 hover:text-white transition-colors cursor-pointer">MY WORKS (10) ↗</button>
+          <button onclick="scrollToSection('works-section')" class="text-gold-300 hover:text-white transition-colors cursor-pointer">MY WORKS (8) ↗</button>
           <a href="tel:+918639199450" class="text-ivory-100/85 hover:text-gold-300 transition-colors">+91 8639199450</a>
         </div>
       </div>
@@ -777,25 +800,34 @@
             </div>
           </div>
 
-          <!-- Right Framed Executive Photo (my_image-1.webp) & Growth Telemetry -->
+          <!-- Right Framed Executive Profile Image (Confident Photographer Character Cutout_2_2.png) & Growth Telemetry -->
           <div class="lg:col-span-5">
             <div class="tilt-card relative rounded-3xl bg-neutral-950 text-ivory-50 p-5 sm:p-6 border border-gold-400/35 shadow-2xl overflow-hidden">
               <div class="tilt-glare"></div>
 
-              <!-- Executive Framed Portrait -->
-              <div class="relative aspect-[4/4] rounded-2xl overflow-hidden border border-white/15 bg-black mb-5">
-                <img
-                  src="my_image-1.webp"
-                  onerror="handleExecutivePortraitError(this)"
-                  alt="Shanmuk Murugula — Executive Portrait"
-                  class="w-full h-full object-cover object-top"
-                />
-                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent p-4 flex items-center justify-between">
-                  <div>
-                    <span class="text-[10px] font-mono uppercase tracking-widest text-gold-300">SHANMUK MURUGULA</span>
-                    <p class="font-display font-bold text-sm text-white">Digital Marketing Executive</p>
+              <!-- Executive Framed Profile Portrait -->
+              <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-black mb-5">
+                <div class="relative aspect-[4/5] w-full flex items-end justify-center pt-5 px-3 bg-[radial-gradient(circle_at_50%_42%,rgba(120,12,26,0.38)_0%,rgba(20,6,9,0.5)_48%,#000000_85%)] overflow-hidden">
+                  <div aria-hidden="true" class="pointer-events-none absolute bottom-1.5 left-1/2 -translate-x-1/2 w-36 h-4 rounded-full bg-black/95 blur-md"></div>
+                  <img
+                    src="assets/executive-portrait.png"
+                    onerror="handleExecutivePortraitError(this)"
+                    alt="Shanmuk Murugula — Executive Profile Image"
+                    style="filter: none;"
+                    class="executive-profile-img relative z-10 w-full h-full object-contain object-bottom drop-shadow-[0_18px_32px_rgba(0,0,0,0.95)]"
+                  />
+                </div>
+                <div class="bg-neutral-950/95 border-t border-white/10 p-3.5 sm:p-4 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <span class="block text-[10px] font-mono uppercase tracking-widest text-gold-300 truncate">SHANMUK MURUGULA</span>
+                    <p class="font-display font-bold text-sm text-white truncate">Digital Marketing Executive</p>
                   </div>
-                  <img src="file_00000000383c81f59cea6d7333c17d9f.png" onerror="handleBrandLogoError(this)" alt="Crest" class="brand-logo-img w-10 h-10 rounded-full object-cover border border-gold-400" />
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="document.getElementById('profile-photo-file-input').click()" title="Upload a different profile image" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-gold-400 hover:text-black text-[10px] font-mono font-bold text-gold-200 transition-colors cursor-pointer">
+                      Swap
+                    </button>
+                    <img src="assets/brand-logo.png" onerror="handleBrandLogoError(this)" alt="Crest" class="brand-logo-img w-10 h-10 rounded-full object-cover border border-gold-400" />
+                  </div>
                 </div>
               </div>
 
@@ -891,7 +923,7 @@
             <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
               <div class="rounded-2xl bg-black border border-white/10 p-5">
                 <div class="flex items-center gap-3 mb-3">
-                  <img src="file_00000000383c81f59cea6d7333c17d9f.png" onerror="handleBrandLogoError(this)" alt="Shanmuk Studio" class="brand-logo-img w-11 h-11 rounded-full object-cover border border-gold-400" />
+                  <img src="assets/brand-logo.png" onerror="handleBrandLogoError(this)" alt="Shanmuk Studio" class="brand-logo-img w-11 h-11 rounded-full object-cover border border-gold-400" />
                   <div>
                     <p class="font-display font-bold text-sm text-white">1-on-1 Growth &amp; Reel Consultation</p>
                     <p id="selected-date-readout" class="text-xs font-mono text-gold-300">Selected Kickoff: 18 December 2026</p>
@@ -944,7 +976,7 @@
             <div class="relative w-60 h-60 sm:w-72 sm:h-72 rounded-full p-3 bg-gradient-to-tr from-zinc-900 via-zinc-700 to-gold-400 shadow-[0_25px_70px_rgba(0,0,0,0.95)] flex items-center justify-center">
               <div id="process-lens-ring" class="w-full h-full rounded-full border-4 border-dashed border-gold-300/70 p-3 transition-transform duration-700 flex items-center justify-center">
                 <div class="w-full h-full rounded-full overflow-hidden border-2 border-gold-400 bg-black">
-                  <img id="process-lens-preview" src="file_00000000383c81f59cea6d7333c17d9f.png" onerror="handleBrandLogoError(this)" alt="Process Lens Preview" class="w-full h-full object-cover transition-transform duration-700" />
+                  <img id="process-lens-preview" src="assets/brand-logo.png" onerror="handleBrandLogoError(this)" alt="Process Lens Preview" class="w-full h-full object-cover transition-transform duration-700" />
                 </div>
               </div>
             </div>
@@ -1044,7 +1076,7 @@
         <!-- Category Filter Tabs -->
         <div class="flex flex-wrap items-center gap-2 mb-8">
           <button onclick="setWorkFilter('all')" data-filter="all" class="work-filter-btn px-4 py-2 rounded-full bg-crimson-700 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer">
-            All Works (10)
+            All Works (8)
           </button>
           <button onclick="setWorkFilter('client')" data-filter="client" class="work-filter-btn px-4 py-2 rounded-full bg-neutral-950 text-ivory-100 hover:bg-crimson-700 hover:text-white text-xs font-bold border border-white/15 transition-colors cursor-pointer">
             Previous Clients (7)
@@ -1052,15 +1084,9 @@
           <button onclick="setWorkFilter('motion')" data-filter="motion" class="work-filter-btn px-4 py-2 rounded-full bg-neutral-950 text-ivory-100 hover:bg-crimson-700 hover:text-white text-xs font-bold border border-white/15 transition-colors cursor-pointer">
             Brand Motion
           </button>
-          <button onclick="setWorkFilter('viral')" data-filter="viral" class="work-filter-btn px-4 py-2 rounded-full bg-neutral-950 text-ivory-100 hover:bg-crimson-700 hover:text-white text-xs font-bold border border-white/15 transition-colors cursor-pointer">
-            Viral Series
-          </button>
-          <button onclick="setWorkFilter('ai')" data-filter="ai" class="work-filter-btn px-4 py-2 rounded-full bg-neutral-950 text-ivory-100 hover:bg-crimson-700 hover:text-white text-xs font-bold border border-white/15 transition-colors cursor-pointer">
-            AI Sci-Fi Films
-          </button>
         </div>
 
-        <!-- Complete 10-Project Works Grid -->
+        <!-- Complete 8-Project Works Grid -->
         <div id="all-works-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           <!-- Populated dynamically by renderAllWorksGrid() -->
         </div>
@@ -1150,13 +1176,13 @@
           <div class="rounded-3xl bg-neutral-950 text-ivory-50 p-7 border border-gold-400/40 shadow-2xl">
             <div class="flex items-center justify-between gap-4 mb-5">
               <div class="w-20 h-20 rounded-full p-1 bg-gradient-to-tr from-gold-600 to-gold-200 shadow-lg shrink-0">
-                <img src="file_00000000383c81f59cea6d7333c17d9f.png" onerror="handleBrandLogoError(this)" alt="Shanmuk Murugula" class="brand-logo-img w-full h-full rounded-full object-cover" />
+                <img src="assets/brand-logo.png" onerror="handleBrandLogoError(this)" alt="Shanmuk Murugula" class="brand-logo-img w-full h-full rounded-full object-cover" />
               </div>
 
               <!-- Original Cutout Portrait Inside Contact Section -->
               <div class="flex items-center gap-3 px-3 py-2 rounded-2xl bg-black border border-gold-400/35">
                 <img
-                  src="Confident Photographer Character Cutout_2.png"
+                  src="assets/executive-cutout.png"
                   onerror="handleExecutiveCutoutError(this)"
                   alt="Shanmuk Murugula Cutout"
                   class="contact-cutout-img w-14 h-20 object-contain"
@@ -1190,6 +1216,15 @@
                   <span class="truncate">shanmukmurugula@gmail.com</span>
                 </a>
                 <button type="button" onclick="copyToClipboard('shanmukmurugula@gmail.com', 'Email Address', this)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-gold-400 hover:text-black text-[10px] font-mono font-bold text-gold-200 transition-colors cursor-pointer shrink-0">
+                  Copy
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-black border border-white/10">
+                <a href="https://www.instagram.com/shanmuk_murugula/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 hover:text-gold-300 transition-colors truncate">
+                  <span class="text-gold-300 font-bold">📸</span>
+                  <span class="font-mono truncate">@shanmuk_murugula</span>
+                </a>
+                <button type="button" onclick="copyToClipboard('@shanmuk_murugula', 'Instagram ID', this)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-gold-400 hover:text-black text-[10px] font-mono font-bold text-gold-200 transition-colors cursor-pointer shrink-0">
                   Copy
                 </button>
               </div>
@@ -1284,7 +1319,7 @@
               <div class="tilt-glare"></div>
               <div class="w-36 h-3.5 mx-auto rounded-full bg-black border border-gold-400/60 shadow-inner mb-6"></div>
               <div class="w-20 h-20 mx-auto rounded-full p-1 bg-gradient-to-tr from-gold-600 to-gold-200 shadow-lg mb-4">
-                <img src="file_00000000383c81f59cea6d7333c17d9f.png" onerror="handleBrandLogoError(this)" alt="Studio Postbox Crest" class="brand-logo-img w-full h-full rounded-full object-cover" />
+                <img src="assets/brand-logo.png" onerror="handleBrandLogoError(this)" alt="Studio Postbox Crest" class="brand-logo-img w-full h-full rounded-full object-cover" />
               </div>
               <p class="font-display font-extrabold text-xl text-white tracking-wide">SHANMUK</p>
               <p class="text-[11px] font-mono tracking-[0.3em] text-gold-300 uppercase">DIGITAL STUDIO</p>
@@ -1340,7 +1375,7 @@
 
         <button id="footer-iris-btn" onmouseenter="setFooterIris(true)" onmouseleave="setFooterIris(false)" onclick="toggleFooterIris()" aria-label="Open Lens Shutter" class="mt-5 relative w-36 h-36 rounded-full p-1.5 bg-gradient-to-tr from-gold-600 via-gold-300 to-zinc-400 shadow-[0_0_40px_rgba(212,175,55,0.3)] cursor-pointer group">
           <div class="relative w-full h-full rounded-full overflow-hidden bg-black flex items-center justify-center">
-            <img src="file_00000000383c81f59cea6d7333c17d9f.png" onerror="handleBrandLogoError(this)" alt="Shanmuk Iris Portrait" class="brand-logo-img w-full h-full object-cover" />
+            <img src="assets/brand-logo.png" onerror="handleBrandLogoError(this)" alt="Shanmuk Iris Portrait" class="brand-logo-img w-full h-full object-cover" />
             <svg viewBox="0 0 200 200" class="iris-blade absolute inset-0 w-full h-full">
               <circle cx="100" cy="100" r="98" fill="#09090b" stroke="#d4af37" stroke-width="3" />
               <g stroke="#d4af37" stroke-opacity="0.55" stroke-width="2" fill="#141417">
@@ -1362,7 +1397,7 @@
         <p class="text-xs font-mono uppercase tracking-widest text-gold-300 font-bold mb-3">Direct Contact</p>
         <a href="tel:+918639199450" class="block text-base font-mono font-bold text-white hover:text-gold-300 transition-colors">+91 8639199450</a>
         <a href="mailto:shanmukmurugula@gmail.com" class="block text-sm text-ivory-200/80 hover:text-gold-300 transition-colors">shanmukmurugula@gmail.com</a>
-        <p class="text-xs text-ivory-200/65">Instagram: <span class="text-gold-300 font-mono">@shannU_edits</span></p>
+        <p class="text-xs text-ivory-200/65">Instagram: <a href="https://www.instagram.com/shanmuk_murugula/" target="_blank" rel="noopener noreferrer" class="text-gold-300 hover:text-white font-mono transition-colors">@shanmuk_murugula</a></p>
         <p class="text-xs text-ivory-200/60 leading-relaxed">D.NO: 179, Konejeti Chenethapuri,<br />Chirala, Bapatla, AP - 523187</p>
       </div>
     </div>
@@ -1380,7 +1415,7 @@
     <!-- Top Header -->
     <div class="max-w-3xl w-full mx-auto flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <span id="lightbox-counter" class="text-xs sm:text-sm font-mono tracking-widest text-gold-300">01 / 10</span>
+        <span id="lightbox-counter" class="text-xs sm:text-sm font-mono tracking-widest text-gold-300">01 / 08</span>
         <span id="lightbox-category-badge" class="px-2.5 py-0.5 rounded-full bg-crimson-800/80 border border-gold-400/30 text-[10px] font-mono uppercase tracking-wider text-ivory-50">
           CLIENT REEL
         </span>
@@ -1399,7 +1434,7 @@
 
         <!-- Top-Right Watermark Logo -->
         <div class="absolute top-3 right-3 w-9 h-9 rounded-full p-0.5 bg-gold-400/80 shadow-md pointer-events-none">
-          <img src="file_00000000383c81f59cea6d7333c17d9f.png" onerror="handleBrandLogoError(this)" alt="Watermark" class="brand-logo-img w-full h-full rounded-full object-cover" />
+          <img src="assets/brand-logo.png" onerror="handleBrandLogoError(this)" alt="Watermark" class="brand-logo-img w-full h-full rounded-full object-cover" />
         </div>
 
         <!-- Playback & Audio Controls Overlay -->
@@ -1421,7 +1456,7 @@
         <h3 id="lightbox-title" class="mt-3 font-display font-extrabold text-2xl sm:text-4xl text-white">Client Campaign</h3>
         <p id="lightbox-subtitle" class="mt-1 font-serif italic text-base sm:text-lg text-gold-300">9:16 Promotional Reel</p>
         <p id="lightbox-desc" class="mt-4 text-xs sm:text-sm text-ivory-200/80 leading-relaxed">
-          Produced, edited, and promoted by Shanmuk Murugula (@shannU_edits).
+          Produced, edited, and promoted by Shanmuk Murugula (@shanmuk_murugula).
         </p>
         <div class="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-3">
           <button onclick="document.getElementById('local-videos-input').click()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-ivory-100 text-xs font-mono font-bold border border-white/15 cursor-pointer">
@@ -1509,7 +1544,7 @@
   <!-- COMPLETE APPLICATION LOGIC & INTERACTIVE STATE                        -->
   <!-- ===================================================================== -->
   <script>
-    // 1. ALL DOCUMENTED WORKS & PREVIOUS CLIENT VIDEO REELS DATASET (10 PROJECTS)
+    // 1. ALL DOCUMENTED WORKS & PREVIOUS CLIENT VIDEO REELS DATASET (8 PROJECTS)
     const WORKS_DATA = [
       {
         id: 'aranya-cafe-bapatla',
@@ -1531,7 +1566,7 @@
           'SAYANTRAM SANGEETAM • TICKETS ₹199 / ₹149'
         ],
         desc: 'Promotional 9:16 event reel for Aranya Cafe, Bapatla launching their first-ever live Telugu/Indie acoustic jam session with kinetic Telugu captions and ticket tier overlays.',
-        videoUrl: 'aranya cafe.mp4'
+        videoUrl: 'videos/aranya eco resorts.mp4'
       },
       {
         id: 'swaraj-military-hotel',
@@ -1553,7 +1588,7 @@
           'SWARAJ MILITARY HOTEL • GOLD LION CREST'
         ],
         desc: 'Mouth-watering macro culinary reel & custom gold lion crest outro for Swaraj Military Hotel in Chirala, showcasing authentic pressure-cooker mutton pulao and tawa rotis.',
-        videoUrl: 'swaraj.mp4'
+        videoUrl: 'videos/swaraj.mp4'
       },
       {
         id: 'vasu-fashions-chirala',
@@ -1575,7 +1610,7 @@
           'VASU FASHIONS • BANDLAMUDI COMPLEX, CHIRALA'
         ],
         desc: 'High-converting retail offer reel for Vasu Fashions (Chirala) featuring ₹99 Crepe, Laser & Metal Chiffon sarees, AI lookbook transitions, and the VS metallic-gold emblem reveal.',
-        videoUrl: 'vasu fashions.mp4'
+        videoUrl: 'videos/kuppadam sarees from vasu.mp4'
       },
       {
         id: 'sri-vishnu-motors-yamaha',
@@ -1597,7 +1632,7 @@
           'WEEKLY LED TV LUCKY DRAW • BOSE NAGAR, CHIRALA'
         ],
         desc: 'Full-funnel festive offer reel for Sri Vishnu Motors Yamaha (Chirala) highlighting MT-15 (₹25K DP), FZS (₹15K DP), weekly LED TV draws, and custom 3D Chirala landmark map animation.',
-        videoUrl: 'yamaha showroom.mp4'
+        videoUrl: 'videos/yamaha showroom.mp4'
       },
       {
         id: 'veeraswamy-military-hotel',
@@ -1619,7 +1654,7 @@
           'AUTHENTIC CUSTOMER REVIEWS • VEERASWAMY'
         ],
         desc: 'Rich culinary storytelling reel for Veeraswamy Military Hotel showcasing steaming banana-leaf meals, mutton curry, prawns roast, and live customer reactions.',
-        videoUrl: 'veeraswamy.mp4'
+        videoUrl: 'videos/veeraswamy.mp4'
       },
       {
         id: 'ramesh-youth-fashions',
@@ -1641,7 +1676,7 @@
           'STRETCHABLE POLOS • TRACKS • KIDSWEAR'
         ],
         desc: 'Retail apparel showcase at Kamadhenu Complex (Shop No. 17, Chirala) highlighting stretchable Technosport polos, track pants, and kidswear with animated price callouts.',
-        videoUrl: 'tecno sports.mp4'
+        videoUrl: 'videos/tecno sports.mp4'
       },
       {
         id: 'aranya-eco-resorts',
@@ -1663,7 +1698,7 @@
           'MINIMALIST LUXURY BEDROOM SUITE'
         ],
         desc: 'Crisp high-contrast black-and-white architectural walkthrough reel showcasing Aranya Eco Resorts A-frame boutique villa cabin, marble bath suite, and minimalist suite.',
-        videoUrl: 'aranya eco resorts.mp4'
+        videoUrl: 'videos/aranya eco resorts.mp4'
       },
       {
         id: 'berolss',
@@ -1685,50 +1720,6 @@
           'DIRECT-RESPONSE OFFER CTA'
         ],
         desc: 'Fast-paced commercial product promo edit engineered with rhythmic speed-ramps, kinetic captions, and direct-response CTA overlays.',
-        videoUrl: null
-      },
-      {
-        id: 'sheru-bhai-series',
-        matchKeys: ['sheru'],
-        title: 'Sheru Bhai, Fox Bhai & Tiger Bhai',
-        subtitle: 'Telugu Viral Comedy Series',
-        category: 'viral',
-        categoryLabel: 'VIRAL COMEDY SERIES',
-        duration: '0:45',
-        metrics: '420K+ Organic Views • 19K Shares',
-        accentColor: '#ffb703',
-        secondaryColor: '#5a0c18',
-        badgeIcon: '🎬',
-        hookText: 'SHERU BHAI & GANG',
-        tagline: 'EPISODE 04 • TELUGU VIRAL COMEDY',
-        scenes: [
-          'SHERU BHAI VS FOX BHAI SHOWDOWN',
-          'PUNCHY TELUGU VOICEOVER & SFX',
-          'SUBSCRIBE FOR EPISODE 05'
-        ],
-        desc: 'High-retention episodic character comedy series combining punchy Telugu voiceovers, dynamic zoom cuts, and viral sound effects.',
-        videoUrl: null
-      },
-      {
-        id: 'glixson-ai',
-        matchKeys: ['glixson'],
-        title: 'GLIXSON',
-        subtitle: 'Futuristic Sci-Fi AI Narrative',
-        category: 'ai',
-        categoryLabel: 'AI SCI-FI FILM',
-        duration: '0:40',
-        metrics: '290K+ Views • AI VFX + SFX',
-        accentColor: '#38bdf8',
-        secondaryColor: '#1e0408',
-        badgeIcon: '🤖',
-        hookText: 'GLIXSON // 2099',
-        tagline: 'NEXT-GEN AI VISUAL NARRATIVE',
-        scenes: [
-          'CYBERNETIC HORIZON // YEAR 2099',
-          'GENERATIVE AI CINEMATOGRAPHY',
-          'SPATIAL AUDIO & FILM GRADE'
-        ],
-        desc: 'Cybernetic futuristic short film blending generative AI cinematography, custom spatial sound design, and dramatic color grading.',
         videoUrl: null
       }
     ];
@@ -2456,7 +2447,7 @@
             secondaryColor: '#6b0f1d',
             badgeIcon: '🎬',
             hookText: file.name.replace(/\.[^/.]+$/, '').toUpperCase(),
-            tagline: 'SHANMUK MURUGULA • @shannU_edits',
+            tagline: 'SHANMUK MURUGULA • @shanmuk_murugula',
             scenes: ['CUSTOM CLIENT REEL'],
             desc: 'Local client video reel loaded directly into Shanmuk Murugula’s portfolio showcase.',
             videoUrl: blobUrl
@@ -2836,7 +2827,7 @@
     function renderMasonry12() {
       const grid = document.getElementById('masonry-12-grid');
       if (!grid) return;
-      const items = [...WORKS_DATA, WORKS_DATA[0], WORKS_DATA[2]];
+      const items = [...WORKS_DATA, WORKS_DATA[0], WORKS_DATA[1], WORKS_DATA[2], WORKS_DATA[3]];
       grid.innerHTML = items.map((item, idx) => {
         const realIdx = idx % WORKS_DATA.length;
         return `
